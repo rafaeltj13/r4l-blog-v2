@@ -35,6 +35,11 @@ A4 PDF with real text and links out. Drawn with pdfmake (loaded on first
 download), Roboto, fixed accent color; never a screenshot of the page.
 
 **One-page fit** (`fitToOnePage`): how CV Export keeps a CV on one page.
-Trims the least relevant content in small steps (bullets down to 2 per
-experience, then projects, then experiences down to 2), then lowers the
-font to 8pt, then allows a second page. Applies to every CV Selection.
+Trims the least relevant content in small steps: bullets down to 2 per
+experience, then Low-priority experiences, then lowers the font (down to
+8pt) to keep personal projects, then drops projects, then experiences down
+to 2, then allows a second page. Applies to every CV Selection.
+
+**Low-priority experience**: an experience with `lowPriority: true` (older
+roles such as Optel and the 2022 Path web app). Still downloadable, but the
+One-page fit drops it before personal projects.

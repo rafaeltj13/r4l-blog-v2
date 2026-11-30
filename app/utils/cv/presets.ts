@@ -28,17 +28,18 @@ export const cvPresets: Record<CvPresetId, CvPreset> = {
     filename: "Rafael_Maciel_Frontend_CV.pdf",
     position: "Senior Frontend Engineer",
     summary:
-      "Senior Software Engineer with 8+ years of expertise specializing in frontend development. Advanced proficiency in modern TypeScript frameworks including React, Vue.js, Next.js, and React Native. Successfully collaborated with global teams to build scalable solutions, demonstrating effective cross-cultural communication.",
+      "Senior Software Engineer with 8+ years of experience in frontend development, specializing in modern TypeScript technologies such as React, Next.js, Vue.js and Nuxt. Skilled in developing AI-powered features end to end, from agent design to evaluation and reliability. Experienced in collaborating remotely with global teams to deliver scalable, user-focused web solutions.",
     experienceIds: [
       "trio-flyreel-2025",
       "trio-studylog-2025",
       "trio-path-mobile-2024",
       "trio-tally-2023",
-      "lella-booking-2020",
+      "trio-path-web-2022",
     ],
     projectIds: ["d2brain"],
     skills: {
       Languages: ["TypeScript"],
+      AI: ["Google ADK", "AI SDK", "Gemini", "LLM Evals"],
       "Frameworks & Libraries": [
         "React",
         "Vue.js",
@@ -62,20 +63,19 @@ export const cvPresets: Record<CvPresetId, CvPreset> = {
       "trio-flyreel-2025",
       "trio-stamptv-2025",
       "trio-studylog-2025",
+      "trio-path-mobile-2024",
       "trio-optel-2021",
-      "xtra-social-2020",
-      "lella-booking-2020",
     ],
     projectIds: ["d2brain"],
     skills: {
       Languages: ["TypeScript"],
+      AI: ["Google ADK", "AI SDK", "Gemini", "LLM Evals"],
       "Frameworks & Libraries": [
         "React",
         "Vue.js",
         "Next.js",
         "Nuxt.js",
         "Node.js",
-        "Express",
         "NestJS",
         "GraphQL",
       ],

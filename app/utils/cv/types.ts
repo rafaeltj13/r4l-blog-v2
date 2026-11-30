@@ -27,6 +27,11 @@ export interface Experience {
    * skill taxonomy offered to the AI, and `buildCvDocument()`.
    */
   deprecated?: boolean;
+  /**
+   * Older, less relevant role: the One-page fit drops it before personal
+   * projects (other experiences are only dropped after projects).
+   */
+  lowPriority?: boolean;
 }
 
 export interface PersonalProject {

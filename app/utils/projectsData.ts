@@ -56,7 +56,6 @@ export const projectsData: Project[] = [
     description: `D2Brain is a platform where Dota 2 players can share ideas and thoughts about the game. With the help
     of AI (BrainBot assistant), it offers features like summarization and idea generation, plus payments and automated smoke tests.`,
     technologies: ["Vue.js", "Nuxt.js", "TypeScript", "Hono", "Cloudflare Workers", "Drizzle", "oRPC", "AI SDK", "Stripe"],
-    githubUrl: "https://github.com/rafaeltj13/d2b",
     homepage: "https://d2brain.space",
     image: "/images/projects/d2brain.png",
     screenshots: [

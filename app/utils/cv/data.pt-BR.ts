@@ -26,13 +26,13 @@ export const ptBRExperienceOverrides: Record<
   "trio-flyreel-2025": {
     title: "Engenheiro de Software Sênior",
     location: "Boston, EUA | Remoto",
-    description: `Construí o Detection Lab, uma ferramenta hospedada e multiusuário onde pessoas não engenheiras escrevem e versionam prompts de detecção para o modelo de visão e linguagem Gemini, montam e rotulam datasets de imagens, fazem QA e avaliam detecções. Ele substituiu um protótipo de usuário único e passou na revisão de segurança, com controle de acesso por papéis, impersonação por administradores e logs de auditoria.
+    description: `Construí o Detection Lab, uma ferramenta segura e multiusuário onde pessoas não engenheiras escrevem e versionam prompts de detecção para o modelo de visão e linguagem Gemini, rotulam datasets de imagens, fazem QA e avaliam detecções. Ele substituiu um protótipo de usuário único e passou na revisão de segurança.
 
-    Construí a maior parte do frontend do Organization-Level Detection Management, que substituiu uma allow list mantida pela engenharia por configurações de detecção self-service por seguradora para Produto, Ops e CS: visões por detecção e por organização, busca, paginação, ativação/desativação em massa, salvamento em lote com confirmação, aviso de alterações não salvas, histórico de versões e acesso somente leitura.
+    Construí a maior parte do frontend do Organization-Level Detection Management, substituindo uma allow list mantida pela engenharia por configurações de detecção self-service por seguradora: busca, ativação/desativação em massa, salvamento em lote, histórico de versões e acesso somente leitura.
 
-    Construí o frontend de correções (tabela de correções, página de revisão por imagem, linha do tempo de correções) e os dashboards de métricas de desempenho de QA e de anotadores, todos lendo o mesmo payload de correções para que todas as telas mostrem os mesmos números.
+    Construí a interface de revisão de correções e os dashboards de métricas de desempenho de QA e de anotadores, todos lendo o mesmo payload de correções para que todas as telas mostrem os mesmos números.
 
-    Entreguei fluxos de anotação e QA (resolução de flags, revisão de divergências, tags de atributos com arrastar e soltar, zoom e pan), migrei o app para o design system corporativo e centralizei suas cores em tokens de tema compartilhados, o que viabilizou o modo claro.`,
+    Entreguei fluxos de anotação e QA (resolução de flags, revisão de divergências, tags com arrastar e soltar, zoom e pan) e migrei o app para o design system corporativo com tokens de tema compartilhados, viabilizando o modo claro.`,
   },
   "trio-stamptv-2025": {
     title: "Engenheiro de Software Sênior",
@@ -58,7 +58,7 @@ export const ptBRExperienceOverrides: Record<
     location: "Boston, EUA | Remoto",
     description: `Construí e mantive um app mobile fintech em React Native (TypeScript) para gestão e trading de portfólios de criptomoedas, com portfólios autodirigidos e gerenciados por IA, swaps multi-token, saldos em tempo real e integrações bancárias e de corretoras (Plaid, Gemini, MoonPay).
 
-    Liderei a migração para a Nova Arquitetura do React Native (Fabric + TurboModules) no RN 0.76, permitindo renderização nativa síncrona, recursos concorrentes e melhor interoperabilidade JavaScript-nativo em iOS e Android. Isso foi crítico para um app fintech dependente de gráficos de alta performance, atualizações de saldo em tempo real e interações fluidas por gestos (Reanimated 3).;
+    Liderei a migração para a Nova Arquitetura do React Native (Fabric + TurboModules) no RN 0.76, permitindo renderização nativa síncrona, recursos concorrentes e melhor interoperabilidade JavaScript-nativo em iOS e Android. Isso foi crítico para um app fintech dependente de gráficos de alta performance, atualizações de saldo em tempo real e interações fluidas por gestos (Reanimated 3).
 
     Entreguei recursos voltados ao usuário como login biométrico, autenticação de dois fatores, avaliação de risco (Nitrogen), fluxos de KYC/conformidade, pagamentos recorrentes e programa de indicação, além de integrar analytics (Amplitude, Firebase, AppsFlyer) e ferramentas de engajamento (Braze, Intercom) para impulsionar retenção e decisões orientadas a dados.`,
   },
@@ -169,6 +169,7 @@ export const ptBRContactLocation = "João Pessoa/PB, Brasil (GMT -3)";
 /** English skill category -> Portuguese display name. */
 export const ptBRSkillCategories: Record<string, string> = {
   Languages: "Linguagens",
+  AI: "IA",
   "Frameworks & Libraries": "Frameworks & Bibliotecas",
   Testing: "Testes",
   "Data & Cloud": "Dados & Nuvem",
@@ -183,6 +184,6 @@ export const ptBRPositions = {
 export const ptBRSummaries = {
   all: "Engenheiro de Software Sênior com mais de 8 anos de experiência em desenvolvimento web, especializado em tecnologias TypeScript modernas como React, Next.js, Vue.js, Nuxt e Node.js. Desenvolvo funcionalidades com IA de ponta a ponta, do design de agentes à avaliação e confiabilidade. Experiência em colaborar remotamente com times globais para entregar soluções web escaláveis e centradas no usuário.",
   front:
-    "Engenheiro de Software Sênior com mais de 8 anos de experiência em desenvolvimento frontend. Proficiência avançada em frameworks TypeScript modernos, incluindo React, Vue.js, Next.js e React Native. Colaboração comprovada com times globais na construção de soluções escaláveis, com comunicação intercultural eficaz.",
+    "Engenheiro de Software Sênior com mais de 8 anos de experiência em desenvolvimento frontend, especializado em tecnologias TypeScript modernas como React, Next.js, Vue.js e Nuxt. Desenvolvo funcionalidades com IA de ponta a ponta, do design de agentes à avaliação e confiabilidade. Experiência em colaborar remotamente com times globais para entregar soluções web escaláveis e centradas no usuário.",
   full: "Engenheiro de Software Sênior com mais de 8 anos de experiência em desenvolvimento web, especializado em tecnologias TypeScript modernas como React, Next.js, Vue.js, Nuxt e Node.js. Desenvolvo funcionalidades com IA de ponta a ponta, do design de agentes à avaliação e confiabilidade. Experiência em colaborar remotamente com times globais para entregar soluções web escaláveis e centradas no usuário.",
 } as const;

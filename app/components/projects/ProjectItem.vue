@@ -47,8 +47,8 @@ const visibilityLabel = computed(() =>
             <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
           </svg>
           <a 
-            v-if="project.githubUrl"
-            :href="project.githubUrl" 
+            v-if="project.githubUrl ?? project.homepage"
+            :href="project.githubUrl ?? project.homepage" 
             target="_blank" 
             rel="noopener noreferrer"
             class="text-xl font-bold text-base-content group-hover/item:text-primary transition-colors decoration-2 decoration-primary/30 underline-offset-4"

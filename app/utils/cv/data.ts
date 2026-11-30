@@ -58,13 +58,13 @@ export const experiences: Experience[] = [
     ],
     dateStart: "2025-05-01",
     dateEnd: null,
-    description: `Built Detection Lab, a hosted multi-user tool where non-engineers write and version Gemini vision-language-model detection prompts, build and label image datasets, run QA and evaluate detections. It replaced a single-user prototype and passed security review with role-based access, admin impersonation and audit logs.
+    description: `Built Detection Lab, a secure multi-user tool where non-engineers write and version Gemini vision-language-model detection prompts, label image datasets, run QA and evaluate detections. It replaced a single-user prototype and passed security review.
 
-    Built most of the frontend for Organization-Level Detection Management, which replaced an engineering-maintained allow list with self-serve, per-carrier detection settings for Product, Ops and CS: by-detection and by-organization views, search, pagination, bulk enable/disable, batch saves with confirmation, unsaved-changes guards, version history and read-only access.
+    Built most of the frontend for Organization-Level Detection Management, replacing an engineering-maintained allow list with self-serve, per-carrier detection settings: search, bulk enable/disable, batch saves, version history and read-only access.
 
-    Built the corrections frontend (corrections table, image-level review page, correction timeline) and the QA and Annotator Performance Metrics dashboards, all reading one corrections payload so every view reports the same numbers.
+    Built the corrections review UI and the QA and Annotator Performance Metrics dashboards, all reading one corrections payload so every view reports the same numbers.
 
-    Shipped annotation and QA workflows (flag resolution, discrepancy review, drag-and-drop attribute tags, zoom and pan), moved the app onto the enterprise design system, and centralized its colors into shared theme tokens, which made light mode possible.`,
+    Shipped annotation and QA workflows (flag resolution, discrepancy review, drag-and-drop tags, zoom and pan) and moved the app onto the enterprise design system with shared theme tokens, enabling light mode.`,
   },
   {
     id: "trio-stamptv-2025",
@@ -116,7 +116,7 @@ export const experiences: Experience[] = [
     dateEnd: "2025-02-01",
     description: `Built and maintained a React Native (TypeScript) fintech mobile app for cryptocurrency portfolio management and trading, supporting self-directed and AI-managed portfolios, multi-token swaps, real-time balances, and bank/exchange integrations (Plaid, Gemini, MoonPay).
 
-    Led the migration to React Native's New Architecture (Fabric + TurboModules) on RN 0.76, enabling synchronous native rendering, concurrent features, and improved JavaScript-to-native interop across both iOS and Android. This was critical for a fintech app relying on high-performance charting, real-time balance updates, and fluid gesture-driven interactions (Reanimated 3).;
+    Led the migration to React Native's New Architecture (Fabric + TurboModules) on RN 0.76, enabling synchronous native rendering, concurrent features, and improved JavaScript-to-native interop across both iOS and Android. This was critical for a fintech app relying on high-performance charting, real-time balance updates, and fluid gesture-driven interactions (Reanimated 3).
 
     Delivered key user-facing features including biometric login, two-factor authentication, risk assessment (Nitrogen), KYC/compliance workflows, recurring payments, and a referral program, while integrating analytics (Amplitude, Firebase, AppsFlyer) and engagement tools (Braze, Intercom) to drive user retention and support data-driven product decisions.`,
   },
@@ -146,6 +146,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "trio-path-web-2022",
+    lowPriority: true,
     title: "Software Engineer",
     companyName: "Trio",
     partner: "Path",
@@ -159,6 +160,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "trio-optel-2021",
+    lowPriority: true,
     title: "Software Engineer",
     companyName: "Trio",
     partner: "Optel Group",
@@ -183,6 +185,7 @@ export const experiences: Experience[] = [
     Developed from scratch the social platform using new frameworks and libraries using Vue 3;
 
     Helped define and refine requirements for this new enhanced social network`,
+    deprecated: true,
   },
   {
     id: "lella-booking-2020",
@@ -201,6 +204,7 @@ export const experiences: Experience[] = [
     description: `Developed a mobile application to book, manage and offer appointments to the client;
 
       Built a web application for data visualization for the mobile app.`,
+    deprecated: true,
   },
   {
     id: "splab-analyst-2020",
@@ -212,6 +216,7 @@ export const experiences: Experience[] = [
     dateEnd: "2020-02-01",
     description:
       "Worked on a web application for data management and visualization for the other projects of the company.",
+    deprecated: true,
   },
   {
     id: "splab-web-2019",
@@ -276,7 +281,7 @@ export const personalProjects: PersonalProject[] = [
       "AI SDK",
       "Stripe",
     ],
-    url: "https://github.com/rafaeltj13/d2b",
+    url: "https://d2brain.space",
   },
   {
     id: "r4l-blog-v2",
@@ -336,6 +341,7 @@ export const activePersonalProjectById: Map<string, PersonalProject> = new Map(
 /** Every skill the AI may select, grouped by CV display category. */
 export const skillTaxonomy: SkillMap = {
   Languages: ["TypeScript"],
+  AI: ["Google ADK", "AI SDK", "Gemini", "LLM Evals"],
   "Frameworks & Libraries": [
     "React",
     "Vue.js",
@@ -357,8 +363,6 @@ export const skillTaxonomy: SkillMap = {
     "MongoDB",
     "PostgreSQL",
     "SQL Server",
-    "Google ADK",
-    "Gemini",
     "GCP",
     "AWS",
     "Sequelize",
