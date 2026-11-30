@@ -18,7 +18,7 @@ export const cvPresets: Record<CvPresetId, CvPreset> = {
     includeDeprecated: true,
     position: "Senior Software Engineer",
     summary:
-      "Senior Software Engineer with 8+ years of expertise specializing in web development. Advanced proficiency in modern TypeScript frameworks including React, Vue.js, Next.js, and Node.js. Successfully collaborated with global teams to build scalable solutions, demonstrating effective cross-cultural communication.",
+      "Senior Software Engineer with 8+ years of experience in web development, specializing in modern TypeScript technologies such as React, Next.js, Vue.js, Nuxt and Node.js. Skilled in developing AI-powered features end to end, from agent design to evaluation and reliability. Experienced in collaborating remotely with global teams to deliver scalable, user-focused web solutions.",
     experienceIds: experiences.map((e) => e.id),
     // Only D2Brain is showcased on the page.
     projectIds: ["d2brain"],
@@ -30,6 +30,7 @@ export const cvPresets: Record<CvPresetId, CvPreset> = {
     summary:
       "Senior Software Engineer with 8+ years of expertise specializing in frontend development. Advanced proficiency in modern TypeScript frameworks including React, Vue.js, Next.js, and React Native. Successfully collaborated with global teams to build scalable solutions, demonstrating effective cross-cultural communication.",
     experienceIds: [
+      "trio-flyreel-2025",
       "trio-studylog-2025",
       "trio-path-mobile-2024",
       "trio-tally-2023",
@@ -37,6 +38,7 @@ export const cvPresets: Record<CvPresetId, CvPreset> = {
     ],
     projectIds: ["d2brain"],
     skills: {
+      Languages: ["TypeScript"],
       "Frameworks & Libraries": [
         "React",
         "Vue.js",
@@ -45,17 +47,19 @@ export const cvPresets: Record<CvPresetId, CvPreset> = {
         "React Native",
         "Pinia",
         "Storybook",
+        "Chakra UI",
         "GraphQL",
       ],
-      Testing: ["Jest", "Vitest", "Playwright", "Maestro"],
+      Testing: ["Jest", "Vitest", "Playwright"],
     },
   },
   full: {
     filename: "Rafael_Maciel_Fullstack_CV.pdf",
     position: "Senior Software Engineer",
     summary:
-      "Senior Software Engineer with 8+ years of expertise specializing in web development. Advanced proficiency in modern TypeScript frameworks including React, Vue.js, Next.js, and Node.js. Successfully collaborated with global teams to build scalable solutions, demonstrating effective cross-cultural communication.",
+      "Senior Software Engineer with 8+ years of experience in web development, specializing in modern TypeScript technologies such as React, Next.js, Vue.js, Nuxt and Node.js. Skilled in developing AI-powered features end to end, from agent design to evaluation and reliability. Experienced in collaborating remotely with global teams to deliver scalable, user-focused web solutions.",
     experienceIds: [
+      "trio-flyreel-2025",
       "trio-stamptv-2025",
       "trio-studylog-2025",
       "trio-optel-2021",
@@ -64,6 +68,7 @@ export const cvPresets: Record<CvPresetId, CvPreset> = {
     ],
     projectIds: ["d2brain"],
     skills: {
+      Languages: ["TypeScript"],
       "Frameworks & Libraries": [
         "React",
         "Vue.js",
@@ -71,7 +76,7 @@ export const cvPresets: Record<CvPresetId, CvPreset> = {
         "Nuxt.js",
         "Node.js",
         "Express",
-        "FastAPI",
+        "NestJS",
         "GraphQL",
       ],
       Testing: ["Jest", "Vitest", "Playwright"],
@@ -79,8 +84,6 @@ export const cvPresets: Record<CvPresetId, CvPreset> = {
         "MySQL",
         "MongoDB",
         "PostgreSQL",
-        "Google BigQuery",
-        "Kubernetes",
       ],
     },
   },

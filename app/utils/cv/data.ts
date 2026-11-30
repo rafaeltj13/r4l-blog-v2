@@ -42,6 +42,31 @@ export const education: CvEducation = {
 
 export const experiences: Experience[] = [
   {
+    id: "trio-flyreel-2025",
+    title: "Senior Software Engineer",
+    companyName: "Trio",
+    partner: "Flyreel",
+    location: "Boston, US | Remote",
+    technologies: [
+      "React",
+      "TypeScript",
+      "Chakra UI",
+      "NestJS",
+      "MongoDB",
+      "Gemini",
+      "GCP",
+    ],
+    dateStart: "2025-05-01",
+    dateEnd: null,
+    description: `Built Detection Lab, a hosted multi-user tool where non-engineers write and version Gemini vision-language-model detection prompts, build and label image datasets, run QA and evaluate detections. It replaced a single-user prototype and passed security review with role-based access, admin impersonation and audit logs.
+
+    Built most of the frontend for Organization-Level Detection Management, which replaced an engineering-maintained allow list with self-serve, per-carrier detection settings for Product, Ops and CS: by-detection and by-organization views, search, pagination, bulk enable/disable, batch saves with confirmation, unsaved-changes guards, version history and read-only access.
+
+    Built the corrections frontend (corrections table, image-level review page, correction timeline) and the QA and Annotator Performance Metrics dashboards, all reading one corrections payload so every view reports the same numbers.
+
+    Shipped annotation and QA workflows (flag resolution, discrepancy review, drag-and-drop attribute tags, zoom and pan), moved the app onto the enterprise design system, and centralized its colors into shared theme tokens, which made light mode possible.`,
+  },
+  {
     id: "trio-stamptv-2025",
     title: "Senior Software Engineer",
     companyName: "Trio",
@@ -310,6 +335,7 @@ export const activePersonalProjectById: Map<string, PersonalProject> = new Map(
 
 /** Every skill the AI may select, grouped by CV display category. */
 export const skillTaxonomy: SkillMap = {
+  Languages: ["TypeScript"],
   "Frameworks & Libraries": [
     "React",
     "Vue.js",
@@ -318,25 +344,23 @@ export const skillTaxonomy: SkillMap = {
     "React Native",
     "Node.js",
     "Express",
-    "FastAPI",
     "NestJS",
-    "Angular.js",
-    "ASP.NET",
     "Pinia",
     "Storybook",
+    "Chakra UI",
     "Apollo GraphQL",
     "GraphQL",
   ],
-  Testing: ["Jest", "Vitest", "Playwright", "Maestro"],
+  Testing: ["Jest", "Vitest", "Playwright"],
   "Data & Cloud": [
     "MySQL",
     "MongoDB",
     "PostgreSQL",
     "SQL Server",
-    "Google BigQuery",
     "Google ADK",
+    "Gemini",
+    "GCP",
     "AWS",
-    "Kubernetes",
     "Sequelize",
     "Stripe (Software)",
   ],

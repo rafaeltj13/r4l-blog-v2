@@ -23,6 +23,17 @@ export const ptBRExperienceOverrides: Record<
   string,
   ExperienceContentOverride
 > = {
+  "trio-flyreel-2025": {
+    title: "Engenheiro de Software Sênior",
+    location: "Boston, EUA | Remoto",
+    description: `Construí o Detection Lab, uma ferramenta hospedada e multiusuário onde pessoas não engenheiras escrevem e versionam prompts de detecção para o modelo de visão e linguagem Gemini, montam e rotulam datasets de imagens, fazem QA e avaliam detecções. Ele substituiu um protótipo de usuário único e passou na revisão de segurança, com controle de acesso por papéis, impersonação por administradores e logs de auditoria.
+
+    Construí a maior parte do frontend do Organization-Level Detection Management, que substituiu uma allow list mantida pela engenharia por configurações de detecção self-service por seguradora para Produto, Ops e CS: visões por detecção e por organização, busca, paginação, ativação/desativação em massa, salvamento em lote com confirmação, aviso de alterações não salvas, histórico de versões e acesso somente leitura.
+
+    Construí o frontend de correções (tabela de correções, página de revisão por imagem, linha do tempo de correções) e os dashboards de métricas de desempenho de QA e de anotadores, todos lendo o mesmo payload de correções para que todas as telas mostrem os mesmos números.
+
+    Entreguei fluxos de anotação e QA (resolução de flags, revisão de divergências, tags de atributos com arrastar e soltar, zoom e pan), migrei o app para o design system corporativo e centralizei suas cores em tokens de tema compartilhados, o que viabilizou o modo claro.`,
+  },
   "trio-stamptv-2025": {
     title: "Engenheiro de Software Sênior",
     location: "Boston, EUA | Remoto",
@@ -157,6 +168,7 @@ export const ptBRContactLocation = "João Pessoa/PB, Brasil (GMT -3)";
 
 /** English skill category -> Portuguese display name. */
 export const ptBRSkillCategories: Record<string, string> = {
+  Languages: "Linguagens",
   "Frameworks & Libraries": "Frameworks & Bibliotecas",
   Testing: "Testes",
   "Data & Cloud": "Dados & Nuvem",
@@ -169,8 +181,8 @@ export const ptBRPositions = {
 } as const;
 
 export const ptBRSummaries = {
-  all: "Engenheiro de Software Sênior com mais de 8 anos de experiência em desenvolvimento web. Proficiência avançada em frameworks TypeScript modernos, incluindo React, Vue.js, Next.js e Node.js. Colaboração comprovada com times globais na construção de soluções escaláveis, com comunicação intercultural eficaz.",
+  all: "Engenheiro de Software Sênior com mais de 8 anos de experiência em desenvolvimento web, especializado em tecnologias TypeScript modernas como React, Next.js, Vue.js, Nuxt e Node.js. Desenvolvo funcionalidades com IA de ponta a ponta, do design de agentes à avaliação e confiabilidade. Experiência em colaborar remotamente com times globais para entregar soluções web escaláveis e centradas no usuário.",
   front:
     "Engenheiro de Software Sênior com mais de 8 anos de experiência em desenvolvimento frontend. Proficiência avançada em frameworks TypeScript modernos, incluindo React, Vue.js, Next.js e React Native. Colaboração comprovada com times globais na construção de soluções escaláveis, com comunicação intercultural eficaz.",
-  full: "Engenheiro de Software Sênior com mais de 8 anos de experiência em desenvolvimento web. Proficiência avançada em frameworks TypeScript modernos, incluindo React, Vue.js, Next.js e Node.js. Colaboração comprovada com times globais na construção de soluções escaláveis, com comunicação intercultural eficaz.",
+  full: "Engenheiro de Software Sênior com mais de 8 anos de experiência em desenvolvimento web, especializado em tecnologias TypeScript modernas como React, Next.js, Vue.js, Nuxt e Node.js. Desenvolvo funcionalidades com IA de ponta a ponta, do design de agentes à avaliação e confiabilidade. Experiência em colaborar remotamente com times globais para entregar soluções web escaláveis e centradas no usuário.",
 } as const;
