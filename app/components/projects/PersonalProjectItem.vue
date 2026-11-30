@@ -25,7 +25,16 @@ const screenshots = computed(() => props.project.screenshots ?? (
             class="block rounded-box focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4"
             :class="showcaseUrl ? 'cursor-pointer' : 'cursor-default'"
         >
-            <div class="flex items-center gap-4 mb-3 lg:pointer-fine:mb-2">
+            <div class="flex items-center gap-3 mb-3 lg:pointer-fine:mb-2">
+                <img
+                    v-if="project.icon"
+                    :src="project.icon"
+                    alt=""
+                    width="32"
+                    height="32"
+                    loading="lazy"
+                    class="size-8 shrink-0 rounded-lg object-contain"
+                >
                 <h3
                     class="text-xl font-semibold text-base-content group-hover/item:text-primary transition-colors"
                 >

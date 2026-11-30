@@ -1,7 +1,7 @@
 export interface ProjectScreenshot {
   src: string;
   /** Translation key describing the view, shared across projects. */
-  view: 'landing' | 'mobile' | 'dark' | 'examDate' | 'heroes' | 'posts' | 'categorySettings' | 'categories' | 'search' | 'categoryPicker' | 'signIn' | 'idle' | 'connected' | 'optimize';
+  view: 'landing' | 'mobile' | 'dark' | 'examDate' | 'meta' | 'posts' | 'categorySettings' | 'categories' | 'search' | 'categoryPicker' | 'signIn' | 'idle' | 'connected' | 'optimize';
   portrait?: boolean;
   /** Desktop app window: shown whole, centered on the gallery background, without a device frame. */
   window?: boolean;
@@ -21,6 +21,8 @@ export interface Project {
    * thumbnail beside the text on touch devices.
    */
   image?: string;
+  /** Square app icon served from `public/`, shown beside the name on the homepage. */
+  icon?: string;
   screenshots?: ProjectScreenshot[];
   createdAt: string;
   language: string;
@@ -37,6 +39,7 @@ export const projectsData: Project[] = [
     It organizes the daily routine into solving questions, creating flashcards from mistakes and reviewing them with consistency across Sprint phases.`,
     technologies: ["Vue.js", "Nuxt.js", "TypeScript", "oRPC", "Drizzle", "Cloudflare D1", "Better-Auth", "Tailwind CSS", "DaisyUI"],
     homepage: "https://dodoro.app",
+    icon: "/images/projects/icons/dodoro.webp",
     image: "/images/projects/dodoro.png",
     screenshots: [
       { src: "/images/projects/dodoro.png", view: 'landing' },
@@ -57,12 +60,13 @@ export const projectsData: Project[] = [
     of AI (BrainBot assistant), it offers features like summarization and idea generation, plus payments and automated smoke tests.`,
     technologies: ["Vue.js", "Nuxt.js", "TypeScript", "Hono", "Cloudflare Workers", "Drizzle", "oRPC", "AI SDK", "Stripe"],
     homepage: "https://d2brain.space",
+    icon: "/images/projects/icons/d2brain.svg",
     image: "/images/projects/d2brain.png",
     screenshots: [
       { src: "/images/projects/d2brain.png", view: 'landing' },
       { src: "/images/projects/d2brain-mobile.webp", view: 'mobile', portrait: true },
       { src: "/images/projects/d2brain-dark.webp", view: 'dark' },
-      { src: "/images/projects/d2brain-heroes.webp", view: 'heroes' },
+      { src: "/images/projects/d2brain-meta.webp", view: 'meta' },
     ],
     createdAt: "2026-05-01",
     language: "Nuxt",
@@ -76,7 +80,8 @@ export const projectsData: Project[] = [
     description: `r4l.nolag is a one-button desktop app that lowers Dota 2 ping from Brazil to Europe. It sends only Valve's European relay traffic
     through my own WireGuard servers so it crosses the EllaLink cable from Fortaleza to Lisbon instead of detouring through the US, and keeps the tunnel on only when it beats the direct route.
     It also fixes bufferbloat with CAKE traffic shaping and unlocks with a paid d2brain.space plan.`,
-    technologies: ["Rust", "Tauri", "JavaScript", "WireGuard", "NetworkManager", "Linux"],
+    technologies: ["Rust", "GPUI", "WireGuard", "NetworkManager", "Linux"],
+    icon: "/images/projects/icons/r4l-nolag.svg",
     image: "/images/projects/r4l-nolag-connected.webp",
     screenshots: [
       { src: "/images/projects/r4l-nolag-connected.webp", view: 'connected', window: true },
