@@ -51,7 +51,7 @@ onMounted(() => {
                 </button>
 
                 <NuxtLink to="/" class="group flex items-center space-x-2">
-                    <NuxtImg src="/images/logo.png" alt="Logo" width="56" height="56" class="size-14 mt-2 transition-transform duration-300 group-hover:scale-110" />
+                    <img src="/images/logo.svg" alt="R4L Logo" width="57" height="40" class="h-10 w-auto transition-transform duration-300 group-hover:scale-110" />
                     <span
                         class="hidden font-bold sm:flex items-center transition-colors duration-300"
                         style="font-family: 'Bungee', sans-serif;"
