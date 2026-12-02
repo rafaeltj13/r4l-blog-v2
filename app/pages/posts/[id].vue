@@ -171,14 +171,14 @@ onMounted(() => {
         <article class="mx-auto max-w-2xl px-5 pb-24 pt-10 sm:px-6 sm:pt-16">
             <NuxtLink
                 to="/posts"
-                class="inline-flex items-center gap-1.5 text-sm text-base-content/50 transition-colors hover:text-base-content"
+                class="inline-flex items-center gap-1.5 text-sm text-base-content/60 transition-colors hover:text-base-content"
             >
                 <Icon name="uil:arrow-left" class="size-4" />
                 {{ $t("post.allWriting") }}
             </NuxtLink>
 
             <header v-motion-slide-left class="mt-10 sm:mt-14">
-                <h1 :lang="post!.locale" class="text-3xl leading-tight text-base-content sm:text-4xl">
+                <h1 :lang="post!.locale" class="text-3xl font-bold leading-tight text-base-content sm:text-4xl">
                     {{ post!.title }}
                 </h1>
                 <p :lang="post!.locale" class="mt-5 text-lg leading-relaxed text-base-content/60">
@@ -187,7 +187,7 @@ onMounted(() => {
 
                 <p
                     v-if="localized?.post.isTranslation"
-                    class="mt-6 text-sm text-base-content/50"
+                    class="mt-6 text-sm text-base-content/60"
                 >
                     <template v-if="showOriginal">
                         <button
@@ -212,12 +212,12 @@ onMounted(() => {
                 </p>
                 <p
                     v-else-if="isEnglishOnly"
-                    class="mt-6 text-sm text-base-content/50"
+                    class="mt-6 text-sm text-base-content/60"
                 >
                     {{ $t("post.englishOnly") }}
                 </p>
 
-                <div class="mt-8 flex items-center justify-between gap-4 text-sm text-base-content/50">
+                <div class="mt-8 flex items-center justify-between gap-4 text-sm text-base-content/60">
                     <p>
                         <time :datetime="post!.date">{{ formatDate(post!.date) }}</time>
                         <span aria-hidden="true"> · </span>
@@ -248,10 +248,10 @@ onMounted(() => {
                 <nav
                     v-if="olderPost || newerPost"
                     class="mt-20 grid gap-8 border-t border-base-content/10 pt-8 sm:grid-cols-2"
-                    aria-label="Post navigation"
+                    :aria-label="$t('post.navigation')"
                 >
                     <NuxtLink v-if="olderPost" :to="`/posts/${olderPost.id}`" class="group">
-                        <span class="text-sm text-base-content/45">← {{ $t("post.older") }}</span>
+                        <span class="text-sm text-base-content/60">← {{ $t("post.older") }}</span>
                         <span class="mt-1 block font-semibold leading-snug text-base-content transition-colors group-hover:text-primary">
                             {{ olderPost.title }}
                         </span>
@@ -263,7 +263,7 @@ onMounted(() => {
                         :to="`/posts/${newerPost.id}`"
                         class="group sm:text-right"
                     >
-                        <span class="text-sm text-base-content/45">{{ $t("post.newer") }} →</span>
+                        <span class="text-sm text-base-content/60">{{ $t("post.newer") }} →</span>
                         <span class="mt-1 block font-semibold leading-snug text-base-content transition-colors group-hover:text-primary">
                             {{ newerPost.title }}
                         </span>

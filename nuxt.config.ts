@@ -3,7 +3,10 @@ import tailwindcss from '@tailwindcss/vite'
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
-  devtools: { enabled: true },
+  devtools: { enabled: false },
+  $development: {
+    devtools: { enabled: true },
+  },
   css: ['~/assets/css/main.css'],
   app: {
     head: {
@@ -58,6 +61,8 @@ export default defineNuxtConfig({
   fonts: {
     families: [
       { name: 'Bungee', provider: 'google' },
+      { name: 'Bungee Inline', provider: 'google' },
+      { name: 'Chakra Petch', provider: 'google', weights: [500, 600, 700] },
       { name: 'Exo 2', provider: 'google' },
     ],
   },

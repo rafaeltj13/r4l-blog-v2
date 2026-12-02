@@ -14,6 +14,7 @@ interface Message {
     text: string;
     sender: "user" | "bot";
     timestamp: string;
+    failedPrompt?: string;
 }
 
 interface ChatResponse {
@@ -49,7 +50,10 @@ watch(locale, () => {
 const userInput = ref("");
 const messagesContainer = ref<HTMLElement | null>(null);
 const isLoading = ref(false);
+const retryingId = ref<number | null>(null);
+const inputRef = ref<HTMLTextAreaElement | null>(null);
 const error = ref<string | null>(null);
+const inputId = useId();
 
 const scrollToBottom = async () => {
     await nextTick();
@@ -98,39 +102,59 @@ const sendMessage = async () => {
     const input = userInput.value;
     userInput.value = "";
 
-    // Show the typing indicator before scrolling so it's included in the scroll.
-    isLoading.value = true;
-    await scrollToBottom();
+    await requestReply(input);
+};
 
-    // Call the AI chat API
+const retry = async (failed: Message) => {
+    if (!failed.failedPrompt || isLoading.value) return;
+    retryingId.value = failed.id;
+    try {
+        const reply = await fetchReply(failed.failedPrompt);
+        const target = messages.value.find((msg) => msg.id === failed.id);
+        if (!target) return;
+        target.timestamp = nowStamp();
+        if (reply === null) return;
+        target.text = reply;
+        target.failedPrompt = undefined;
+        await nextTick();
+        inputRef.value?.focus({ preventScroll: true });
+    } finally {
+        retryingId.value = null;
+    }
+};
+
+const fetchReply = async (input: string): Promise<string | null> => {
+    error.value = null;
+    isLoading.value = true;
     try {
         const response = await $fetch<ChatResponse>("/api/chat", {
             method: "POST",
             body: { message: input },
         });
-
-        const botMsg: Message = {
-            id: Date.now() + 1,
-            text: response.message.content,
-            sender: "bot",
-            timestamp: nowStamp(),
-        };
-        messages.value.push(botMsg);
+        return response.message.content;
     } catch (err: unknown) {
         console.error("Chat error:", err);
         error.value = t("chat.error");
-
-        const errorMsg: Message = {
-            id: Date.now() + 1,
-            text: t("chat.errorToast"),
-            sender: "bot",
-            timestamp: nowStamp(),
-        };
-        messages.value.push(errorMsg);
+        return null;
     } finally {
         isLoading.value = false;
-        await scrollToBottom();
     }
+};
+
+const requestReply = async (input: string) => {
+    // Show the typing indicator before scrolling so it's included in the scroll.
+    const pending = fetchReply(input);
+    await scrollToBottom();
+    const reply = await pending;
+
+    messages.value.push({
+        id: Date.now() + 1,
+        text: reply ?? t("chat.errorToast"),
+        sender: "bot",
+        timestamp: nowStamp(),
+        failedPrompt: reply === null ? input : undefined,
+    });
+    await scrollToBottom();
 };
 </script>
 
@@ -139,7 +163,7 @@ const sendMessage = async () => {
         class="pt-12 pb-4 sm:pb-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[calc(100dvh-3.5rem-1px)] max-h-[calc(100dvh-3.5rem-1px)] flex flex-col overflow-x-clip"
     >
         <div v-motion-slide-left suppressHydrationWarning class="shrink-0 mb-8 sm:mb-12">
-            <h1 class="text-4xl font-bold text-base-content mb-4">
+            <h1 class="font-accent text-4xl font-normal text-base-content mb-4">
                 {{ $t("chat.title") }}
             </h1>
             <p class="text-base-content/60 max-w-2xl">
@@ -150,7 +174,9 @@ const sendMessage = async () => {
         <!-- Chat Messages Area -->
         <div
             ref="messagesContainer"
-            class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden mb-3 sm:mb-4 md:mb-6 pr-1 sm:pr-2 space-y-4 scrollbar-thin scrollbar-thumb-base-content/20 scrollbar-track-base-100"
+            role="log"
+            aria-live="polite"
+            class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden mb-3 sm:mb-4 md:mb-6 pr-1 sm:pr-2 space-y-4"
         >
             <template v-for="msg in messages" :key="msg.id">
                 <!-- Bot Message -->
@@ -164,19 +190,40 @@ const sendMessage = async () => {
                             class="w-8 sm:w-10 rounded-full border border-base-content/10"
                         >
                             <NuxtImg
-                                alt="Digital Me Avatar"
+                                alt=""
                                 src="images/profile-cutted.jpg"
+                                width="40"
+                                height="40"
+                                fit="cover"
+                                format="webp"
                             />
                         </div>
                     </div>
-                    <div class="chat-header opacity-50 text-xs mb-1">
+                    <div class="chat-header text-base-content/60 text-xs mb-1">
                         {{ $t("chat.digitalMe") }}
-                        <time class="text-xs opacity-50 ml-1">{{
+                        <time class="text-xs ml-1">{{
                             msg.timestamp
                         }}</time>
                     </div>
                     <div class="chat-bubble chat-bubble-primary max-w-[90%] sm:max-w-[80%] break-words">
                         {{ msg.text }}
+                    </div>
+                    <div v-if="msg.failedPrompt" class="chat-footer mt-1">
+                        <button
+                            type="button"
+                            class="btn btn-ghost btn-xs"
+                            :disabled="isLoading && retryingId !== msg.id"
+                            :aria-disabled="retryingId === msg.id || undefined"
+                            @click="retry(msg)"
+                        >
+                            <span
+                                v-if="retryingId === msg.id"
+                                class="loading loading-spinner loading-xs"
+                                aria-hidden="true"
+                            ></span>
+                            <Icon v-else name="uil:redo" aria-hidden="true" />
+                            {{ $t("chat.retry") }}
+                        </button>
                     </div>
                 </div>
 
@@ -186,9 +233,9 @@ const sendMessage = async () => {
                     v-motion-slide-visible-once-right
                     class="chat chat-end"
                 >
-                    <div class="chat-header opacity-50 text-xs mb-1">
+                    <div class="chat-header text-base-content/60 text-xs mb-1">
                         {{ $t("chat.you") }}
-                        <time class="text-xs opacity-50 ml-1">{{
+                        <time class="text-xs ml-1">{{
                             msg.timestamp
                         }}</time>
                     </div>
@@ -199,13 +246,17 @@ const sendMessage = async () => {
             </template>
 
             <!-- Typing Indicator -->
-            <div v-if="isLoading" class="flex items-center gap-3 pl-1">
+            <div v-if="isLoading && retryingId === null" class="flex items-center gap-3 pl-1">
                 <div
                     class="w-8 sm:w-10 h-8 sm:h-10 rounded-full border border-base-content/10 overflow-hidden"
                 >
                     <NuxtImg
-                        alt="Digital Me Avatar"
+                        alt=""
                         src="images/profile-cutted.jpg"
+                        width="40"
+                        height="40"
+                        fit="cover"
+                        format="webp"
                         class="w-full h-full object-cover"
                     />
                 </div>
@@ -223,7 +274,7 @@ const sendMessage = async () => {
                         style="animation-delay: 300ms"
                     ></span>
                 </div>
-                <span class="text-sm text-base-content/50"
+                <span class="text-sm text-base-content/60"
                     >{{ $t("chat.typing") }}</span
                 >
             </div>
@@ -232,19 +283,22 @@ const sendMessage = async () => {
         <!-- Input Area -->
         <div v-motion-slide-visible-once-bottom class="shrink-0 mt-auto">
             <form
-                class="relative group rounded-xl p-0.5 overflow-hidden"
+                class="relative group rounded-xl p-0.5 overflow-hidden focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary"
                 @submit.prevent="sendMessage"
             >
                 <!-- Animated Gradient Background -->
                 <div
-                    class="absolute inset-0 bg-linear-to-r from-primary via-secondary to-accent animate-gradient bg-size-[200%_200%] opacity-75 group-hover:opacity-100 transition-opacity duration-300"
+                    class="absolute inset-0 bg-linear-to-r from-primary via-secondary to-accent animate-gradient bg-size-[200%_200%] opacity-75 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300"
                 ></div>
 
                 <!-- Input Container -->
                 <div
                     class="relative bg-base-100 rounded-[10px] p-2 flex gap-2 items-end"
                 >
+                    <label :for="inputId" class="sr-only">{{ $t("chat.inputLabel") }}</label>
                     <textarea
+                        :id="inputId"
+                        ref="inputRef"
                         v-model="userInput"
                         :placeholder="$t('chat.placeholder')"
                         class="textarea textarea-ghost w-full resize-none focus:bg-transparent focus:outline-none text-sm sm:text-base h-16 sm:h-20 leading-normal"
@@ -253,8 +307,8 @@ const sendMessage = async () => {
 
                     <button
                         type="submit"
-                        class="btn btn-primary btn-sm mb-1.5 sm:mb-2 mr-1 sm:mr-2"
-                        :disabled="!userInput.trim()"
+                        class="btn btn-primary btn-sm mb-1.5 sm:mb-2 mr-1 sm:mr-2 relative after:absolute after:-inset-1.5 after:content-['']"
+                        :disabled="isLoading || !userInput.trim()"
                     >
                         {{ $t("chat.submit") }}
                     </button>

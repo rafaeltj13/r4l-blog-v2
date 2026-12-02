@@ -17,32 +17,58 @@ const localeOptions = computed(() =>
 );
 
 const currentShortLabel = computed(() => shortLabel(locale.value));
+
+const menuId = useId();
+const { isOpen, rootRef, triggerRef, close, toggle, onKeydown, onFocusout } =
+    useDropdownMenu();
+
+const selectLocale = async (code: typeof locale.value) => {
+    close(true);
+    await setLocale(code);
+};
 </script>
 
 <template>
-    <div class="dropdown dropdown-end">
-        <div
-            tabindex="0"
-            role="button"
+    <div
+        ref="rootRef"
+        class="dropdown dropdown-end"
+        :class="isOpen ? 'dropdown-open' : 'dropdown-close'"
+        @keydown="onKeydown"
+        @focusout="onFocusout"
+    >
+        <button
+            ref="triggerRef"
+            type="button"
             class="btn btn-ghost btn-square relative"
             :aria-label="t('header.language')"
             :title="t('header.language')"
+            aria-haspopup="menu"
+            :aria-expanded="isOpen"
+            :aria-controls="menuId"
+            @click="toggle"
         >
             <Icon name="uil:globe" :size="20" />
             <span
                 class="absolute bottom-1 right-1 rounded bg-base-200 px-1 text-[9px] font-bold leading-tight"
+                aria-hidden="true"
                 >{{ currentShortLabel }}</span
             >
-        </div>
+        </button>
         <ul
-            tabindex="0"
+            :id="menuId"
+            role="menu"
+            :aria-label="t('header.language')"
             class="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm border border-base-200"
         >
-            <li v-for="option in localeOptions" :key="option.code">
+            <li v-for="option in localeOptions" :key="option.code" role="none">
                 <button
+                    type="button"
+                    role="menuitemradio"
+                    tabindex="-1"
                     class="flex items-center justify-between"
                     :class="{ active: locale === option.code }"
-                    @click="setLocale(option.code)"
+                    :aria-checked="locale === option.code"
+                    @click="selectLocale(option.code)"
                 >
                     <span>{{ option.name }}</span>
                     <Icon

@@ -126,7 +126,7 @@ const descriptionParagraphs = computed(() => {
         </div>
         <div>
             <h3
-                class="text-xl font-semibold text-base-content mb-2 group-hover/item:text-primary transition-colors"
+                class="text-xl font-bold text-base-content mb-2 group-hover/item:text-primary transition-colors"
             >
                 {{ experience.title }}
                 <span

@@ -8,7 +8,11 @@
   "header": {
     "openMenu": "Open navigation menu",
     "close": "close",
-    "language": "Language"
+    "language": "Language",
+    "theme": "Theme",
+    "menu": "Menu",
+    "mainNav": "Main",
+    "homeLink": "r4l.blog home"
   },
   "seo": {
     "home": "R4L - Rafael Maciel",
@@ -29,7 +33,9 @@
     "p2": "I'm currently building {d2brain}, and I'm also working on other products like {dodoro} and more that you can find in the {projects} section. I like trying new things, and in this era, building stuff is the best way to do it.",
     "p2ProjectsLink": "personal projects",
     "p3": "I have 8+ years of experience specializing in full-stack web development. I've collaborated with global teams to build scalable solutions, communicating effectively across cultures.",
-    "p4": "In my spare time, I'm usually playing DotA 2, NBA 2K27, or Guild Wars 2. I also like working out and hanging out with my fiancée and our two cats. Lately, I've been really into prompting from my phone so I can watch things get built while I'm away from my computer. For that, I use {t3}."
+    "p4": "In my spare time, I'm usually playing DotA 2, NBA 2K27, or Guild Wars 2. I also like working out and hanging out with my fiancée and our two cats. Lately, I've been really into prompting from my phone so I can watch things get built while I'm away from my computer. For that, I use {t3}.",
+    "sectionsNav": "Page sections",
+    "avatarAlt": "Portrait of Rafael"
   },
   "experience": {
     "title": "Professional Experience",
@@ -78,7 +84,8 @@
     "translatedFrom": "Translated from English",
     "readOriginal": "Read the original",
     "readTranslation": "Read the translation",
-    "englishOnly": "This post is only available in English."
+    "englishOnly": "This post is only available in English.",
+    "navigation": "Post navigation"
   },
   "chat": {
     "title": "Chat with Digital Me",
@@ -90,7 +97,9 @@
     "you": "You",
     "digitalMe": "Digital Me",
     "error": "Sorry, I couldn't process your message. Please try again.",
-    "errorToast": "⚠️ Sorry, I encountered an error processing your message. Please try again."
+    "errorToast": "⚠️ Sorry, I encountered an error processing your message. Please try again.",
+    "inputLabel": "Message",
+    "retry": "Retry"
   },
   "common": {
     "present": "Present",
@@ -101,7 +110,8 @@
     "public": "Public",
     "private": "Private",
     "close": "Close",
-    "opensInNewTab": "(opens in a new tab)"
+    "opensInNewTab": "(opens in a new tab)",
+    "skipToContent": "Skip to content"
   },
   "resume": {
     "downloadCv": "Download CV",
@@ -121,6 +131,7 @@
     "skills": "Skills",
     "professionalExperience": "Professional Experience",
     "personalProjects": "Personal Projects",
-    "education": "Education"
+    "education": "Education",
+    "jobDescriptionLabel": "Job description"
   }
 }

@@ -25,7 +25,8 @@ const activeSection = ref("about");
 const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
+        const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        element.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
         activeSection.value = id;
     }
 };
@@ -77,7 +78,7 @@ onUnmounted(() => {
                 <div class="lg:flex lg:flex-col lg:flex-1 lg:min-h-0">
                     <NuxtImg
                         class="rounded-xl mb-4 h-[300px] w-auto mx-auto sm:mx-0 sm:h-auto sm:w-full sm:max-w-[300px] lg:flex-1 lg:min-h-0 lg:max-h-[480px] lg:h-auto lg:w-auto lg:max-w-none lg:self-start aspect-[3/4] object-cover"
-                        alt="Avatar"
+                        :alt="$t('home.avatarAlt')"
                         src="images/IMG_5076.jpg"
                         width="3024"
                         height="4032"
@@ -86,10 +87,10 @@ onUnmounted(() => {
                         format="webp"
                         quality="90"
                     />
-                    <h1 class="text-4xl font-bold mb-2">
+                    <h1 class="font-accent text-4xl font-normal mb-2">
                         Rafael de Araújo Maciel
                     </h1>
-                    <h2 class="text-xl text-primary/80 mb-6">
+                    <h2 class="text-xl font-bold uppercase tracking-wider text-primary/80 mb-6">
                         {{ $t("home.role") }}
                     </h2>
                     <p
@@ -99,10 +100,9 @@ onUnmounted(() => {
                     </p>
                 </div>
 
-                <nav class="hidden lg:block space-y-4 mb-8 lg:mb-0">
+                <nav class="hidden lg:block space-y-4 mb-8 lg:mb-0" :aria-label="$t('home.sectionsNav')">
                     <button
-                        style="font-family: 'Bungee', sans-serif;"
-                        class="cursor-pointer block text-lg font-medium transition-colors text-left w-full"
+                        class="font-title cursor-pointer block text-lg font-bold uppercase tracking-wide transition-colors text-left w-full"
                         :class="
                             activeSection === 'about'
                                 ? 'text-primary'
@@ -113,8 +113,7 @@ onUnmounted(() => {
                         {{ $t("home.aboutMe") }}
                     </button>
                     <button
-                        style="font-family: 'Bungee', sans-serif;"
-                        class="cursor-pointer block text-lg font-medium transition-colors text-left w-full"
+                        class="font-title cursor-pointer block text-lg font-bold uppercase tracking-wide transition-colors text-left w-full"
                         :class="
                             activeSection === 'projects'
                                 ? 'text-primary'
@@ -125,8 +124,7 @@ onUnmounted(() => {
                         {{ $t("home.relevantProjects") }}
                     </button>
                     <button
-                        style="font-family: 'Bungee', sans-serif;"
-                        class="cursor-pointer block text-lg font-medium transition-colors text-left w-full"
+                        class="font-title cursor-pointer block text-lg font-bold uppercase tracking-wide transition-colors text-left w-full"
                         :class="
                             activeSection === 'personal-projects'
                                 ? 'text-primary'
@@ -137,8 +135,7 @@ onUnmounted(() => {
                         {{ $t("home.personalProjects") }}
                     </button>
                     <button
-                        style="font-family: 'Bungee', sans-serif;"
-                        class="cursor-pointer block text-lg font-medium transition-colors text-left w-full"
+                        class="font-title cursor-pointer block text-lg font-bold uppercase tracking-wide transition-colors text-left w-full"
                         :class="
                             activeSection === 'posts'
                                 ? 'text-primary'
@@ -152,9 +149,9 @@ onUnmounted(() => {
             </aside>
 
             <!-- Right Column: Scrollable Content (scrolls with page) -->
-            <main v-motion-slide-bottom suppressHydrationWarning class="w-full lg:w-[60%] pt-2 lg:py-12">
-                <div id="about" class="scroll-mt-20 prose prose-lg max-w-none mb-16">
-                    <h3 class="text-2xl font-bold mb-6">{{ $t("home.aboutMe") }}</h3>
+            <div v-motion-slide-bottom suppressHydrationWarning class="w-full lg:w-[60%] pt-2 lg:py-12">
+                <div id="about" class="scroll-mt-20 mb-16">
+                    <h3 class="text-2xl font-bold uppercase tracking-wide mb-6">{{ $t("home.aboutMe") }}</h3>
                     <p class="mb-6">
                         {{ $t("home.p1") }}
                     </p>
@@ -180,7 +177,7 @@ onUnmounted(() => {
                 </div>
 
                 <div id="projects" class="scroll-mt-20 mb-16">
-                    <h3 class="text-2xl font-bold mb-6">{{ $t("home.relevantProjects") }}</h3>
+                    <h3 class="text-2xl font-bold uppercase tracking-wide mb-6">{{ $t("home.relevantProjects") }}</h3>
                     <div class="space-y-8">
                         <ExperienceItem
                             v-for="(item, index) in relevantProjects"
@@ -191,7 +188,7 @@ onUnmounted(() => {
                 </div>
 
                 <div id="personal-projects" class="scroll-mt-20 mb-16">
-                    <h3 class="text-2xl font-bold mb-2">{{ $t("home.personalProjects") }}</h3>
+                    <h3 class="text-2xl font-bold uppercase tracking-wide mb-2">{{ $t("home.personalProjects") }}</h3>
                     <p class="text-base-content/60 mb-6">
                         {{ $t("home.personalProjectsSubtitle") }}
                     </p>
@@ -205,7 +202,7 @@ onUnmounted(() => {
                 </div>
 
                 <div id="posts" class="scroll-mt-20 mb-16">
-                    <h3 class="text-2xl font-bold mb-6">{{ $t("home.relevantPosts") }}</h3>
+                    <h3 class="text-2xl font-bold uppercase tracking-wide mb-6">{{ $t("home.relevantPosts") }}</h3>
                     <div class="divide-y divide-base-content/10 border-y border-base-content/10">
                         <PostsPostItem
                             v-for="post in relevantPosts"
@@ -214,7 +211,7 @@ onUnmounted(() => {
                         />
                     </div>
                 </div>
-            </main>
+            </div>
         </div>
     </div>
 </template>

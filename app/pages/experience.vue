@@ -50,20 +50,25 @@ const tabs = computed(() => [
 <template>
     <div class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div v-motion-slide-left suppressHydrationWarning class="mb-12">
-            <h1 class="text-4xl font-bold text-base-content mb-8">
+            <h1 class="font-accent text-4xl font-normal text-base-content mb-8">
                 {{ $t("experience.title") }}
             </h1>
 
             <div class="w-fit">
-                <UiAppTabs v-model="activeTab" :tabs="tabs" />
+                <UiAppTabs id="experience" v-model="activeTab" :tabs="tabs" />
             </div>
         </div>
 
         <!-- Projects Content -->
         <div
             v-if="activeTab === 'projects'"
+            id="experience-panel-projects"
             v-motion-slide-bottom
             suppressHydrationWarning
+            role="tabpanel"
+            tabindex="0"
+            aria-labelledby="experience-tab-projects"
+            class="rounded-box focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
         >
             <ul
                 class="timeline timeline-snap-icon timeline-compact timeline-vertical"
@@ -80,9 +85,18 @@ const tabs = computed(() => [
         </div>
 
         <!-- Resume Content -->
-        <div v-else v-motion-slide-bottom suppressHydrationWarning>
-            <Resume />
+        <div
+            v-else
+            id="experience-panel-resume"
+            v-motion-slide-bottom
+            suppressHydrationWarning
+            role="tabpanel"
+            tabindex="0"
+            aria-labelledby="experience-tab-resume"
+            class="rounded-box focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+        >
             <CvDownloadDialog />
+            <Resume />
         </div>
     </div>
 </template>

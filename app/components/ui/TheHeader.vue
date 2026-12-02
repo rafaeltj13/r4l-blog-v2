@@ -6,6 +6,7 @@
 const isScrolled = ref(false);
 const navigationLinks = useNavigationLinks();
 const { dialogRef, open, close } = useDialog();
+const menuTitleId = useId();
 
 function handleNavClick() {
     close();
@@ -50,19 +51,18 @@ onMounted(() => {
                     <Icon name="uil:bars" :size="20" />
                 </button>
 
-                <NuxtLink to="/" class="group flex items-center space-x-2">
-                    <img src="/images/logo.svg" alt="R4L Logo" width="57" height="40" class="h-10 w-auto transition-transform duration-300 group-hover:scale-110" />
+                <NuxtLink to="/" class="group flex items-center space-x-2" :aria-label="$t('header.homeLink')">
+                    <img src="/images/logo.svg" alt="" width="57" height="40" class="h-10 w-auto transition-transform duration-300 group-hover:scale-110" />
                     <span
-                        class="hidden font-bold sm:flex items-center transition-colors duration-300"
-                        style="font-family: 'Bungee', sans-serif;"
+                        class="font-brand hidden sm:flex items-center transition-colors duration-300"
                     >
                         <span
                             class="text-base-content transition-colors duration-300 group-hover:text-primary"
-                            >.blog.</span
+                            >.</span
                         >
                         <span
                             class="text-primary transition-colors duration-300 group-hover:text-base-content"
-                            >v2</span
+                            >blog</span
                         >
                     </span>
                 </NuxtLink>
@@ -70,12 +70,12 @@ onMounted(() => {
 
             <!-- Center: Navigation -->
             <div class="hidden md:flex flex-1 justify-center">
-                <nav class="flex items-center gap-4 text-sm font-medium">
+                <nav class="flex items-center gap-4 text-sm font-medium" :aria-label="$t('header.mainNav')">
                     <NuxtLink
                         v-for="link in navigationLinks"
                         :key="link.to"
                         :to="link.to"
-                        class="font-title transition-colors hover:text-primary text-base-content/60"
+                        class="font-title font-semibold uppercase tracking-wider transition-colors hover:text-primary text-base-content/60"
                         active-class="text-primary"
                         >{{ link.label }}</NuxtLink
                     >
@@ -84,7 +84,7 @@ onMounted(() => {
 
             <!-- Right: Social Icons, Language Switcher & Theme Toggle -->
             <div class="flex flex-1 items-center justify-end space-x-2">
-                <UiAppSocialIcons />
+                <UiAppSocialIcons class="hidden sm:flex" />
                 <UiLanguageSwitcher />
                 <UiThemeToggle />
             </div>
@@ -92,14 +92,15 @@ onMounted(() => {
     </header>
 
     <!-- Mobile navigation modal (bottom sheet) -->
-    <dialog ref="dialogRef" class="modal modal-bottom">
-            <div class="modal-box p-0 rounded-t-2xl">
-                <nav class="flex flex-col p-4">
+    <dialog ref="dialogRef" class="modal modal-bottom" :aria-labelledby="menuTitleId">
+            <div class="modal-box relative p-0 rounded-t-2xl">
+                <h2 :id="menuTitleId" class="sr-only">{{ $t("header.menu") }}</h2>
+                <nav class="flex flex-col p-4" :aria-label="$t('header.mainNav')">
                     <NuxtLink
                         v-for="link in navigationLinks"
                         :key="link.to"
                         :to="link.to"
-                        class="font-title flex items-center gap-3 py-3 text-lg font-medium transition-colors hover:text-primary text-base-content/60"
+                        class="font-title flex items-center gap-3 py-3 text-lg font-semibold uppercase tracking-wider transition-colors hover:text-primary text-base-content/60"
                         active-class="text-primary"
                         @click="handleNavClick"
                     >
@@ -107,6 +108,15 @@ onMounted(() => {
                         {{ link.label }}
                     </NuxtLink>
                 </nav>
+                <UiAppSocialIcons class="-mt-2 flex px-1 pb-3 sm:hidden" />
+                <button
+                    type="button"
+                    class="btn btn-ghost btn-sm btn-circle absolute right-3 top-3"
+                    :aria-label="$t('common.close')"
+                    @click="close"
+                >
+                    <Icon name="uil:x" :size="20" />
+                </button>
             </div>
         <form method="dialog" class="modal-backdrop">
             <button @click="close">{{ $t("header.close") }}</button>

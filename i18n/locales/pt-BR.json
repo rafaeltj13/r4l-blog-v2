@@ -8,7 +8,11 @@
   "header": {
     "openMenu": "Abrir menu de navegação",
     "close": "fechar",
-    "language": "Idioma"
+    "language": "Idioma",
+    "theme": "Tema",
+    "menu": "Menu",
+    "mainNav": "Principal",
+    "homeLink": "Início do r4l.blog"
   },
   "seo": {
     "home": "R4L - Rafael Maciel",
@@ -29,7 +33,9 @@
     "p2": "Atualmente estou construindo o {d2brain} e também trabalho em outros produtos, como o {dodoro} e vários outros que você encontra na seção de {projects}. Gosto de experimentar coisas novas, e nos dias de hoje, construir é a melhor forma de fazer isso.",
     "p2ProjectsLink": "projetos pessoais",
     "p3": "Tenho mais de 8 anos de experiência com desenvolvimento web full-stack. Colaborei com times globais na construção de soluções escaláveis, com comunicação intercultural eficaz.",
-    "p4": "No meu tempo livre, geralmente estou jogando DotA 2, NBA 2K27 ou Guild Wars 2. Também gosto de treinar e de passar tempo com minha noiva e nossos dois gatos. Ultimamente, tenho curtido muito mandar prompts pelo celular para ver as coisas sendo construídas enquanto estou longe do computador. Para isso, uso o {t3}."
+    "p4": "No meu tempo livre, geralmente estou jogando DotA 2, NBA 2K27 ou Guild Wars 2. Também gosto de treinar e de passar tempo com minha noiva e nossos dois gatos. Ultimamente, tenho curtido muito mandar prompts pelo celular para ver as coisas sendo construídas enquanto estou longe do computador. Para isso, uso o {t3}.",
+    "sectionsNav": "Seções da página",
+    "avatarAlt": "Retrato de Rafael"
   },
   "experience": {
     "title": "Experiência Profissional",
@@ -78,7 +84,8 @@
     "translatedFrom": "Traduzido do inglês",
     "readOriginal": "Ler original",
     "readTranslation": "Ler em português",
-    "englishOnly": "Este post está disponível apenas em inglês."
+    "englishOnly": "Este post está disponível apenas em inglês.",
+    "navigation": "Navegação entre posts"
   },
   "chat": {
     "title": "Converse com o Eu Digital",
@@ -90,7 +97,9 @@
     "you": "Você",
     "digitalMe": "Eu Digital",
     "error": "Desculpe, não consegui processar sua mensagem. Tente novamente.",
-    "errorToast": "⚠️ Desculpe, ocorreu um erro ao processar sua mensagem. Tente novamente."
+    "errorToast": "⚠️ Desculpe, ocorreu um erro ao processar sua mensagem. Tente novamente.",
+    "inputLabel": "Mensagem",
+    "retry": "Tentar novamente"
   },
   "common": {
     "present": "Atual",
@@ -101,7 +110,8 @@
     "public": "Público",
     "private": "Privado",
     "close": "Fechar",
-    "opensInNewTab": "(abre em uma nova aba)"
+    "opensInNewTab": "(abre em uma nova aba)",
+    "skipToContent": "Pular para o conteúdo"
   },
   "resume": {
     "downloadCv": "Baixar CV",
@@ -121,6 +131,7 @@
     "skills": "Habilidades",
     "professionalExperience": "Experiência Profissional",
     "personalProjects": "Projetos Pessoais",
-    "education": "Formação"
+    "education": "Formação",
+    "jobDescriptionLabel": "Descrição da vaga"
   }
 }

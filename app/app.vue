@@ -9,6 +9,9 @@ useHead(() => ({
     link: [...(head.value.link || [])],
     meta: [...(head.value.meta || [])],
 }));
+useHead({
+    script: [{ innerHTML: headInitScript, tagPriority: "critical" }],
+});
 </script>
 
 <template>

@@ -117,7 +117,7 @@ export const projectsData: Project[] = [
   },
   {
     id: "r4l-blog-v2",
-    name: "R4L Blog v2",
+    name: "r4l.blog",
     description: `This is the second version of my blog, initially created with the intent to finally have a project that I can finish and be proud of. Since most of the work
     was already done in the first version, I decided to use it as a starting point and improve it with new features and use other tecnologies.`,
     technologies: ["Vue.js", "Nuxt.js", "TypeScript", "Tailwind CSS", "DaisyUI", "OpenAI"],

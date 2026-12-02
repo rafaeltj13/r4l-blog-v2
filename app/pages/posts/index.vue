@@ -50,7 +50,7 @@ const postsByYear = computed(() => {
 <template>
     <div class="mx-auto max-w-3xl px-5 pb-24 pt-14 sm:px-6 sm:pt-20">
         <header v-motion-slide-left class="mb-14 sm:mb-20">
-            <h1 class="text-3xl text-base-content sm:text-4xl">Blog</h1>
+            <h1 class="font-accent text-3xl text-base-content sm:text-4xl">Blog</h1>
             <p class="mt-3 text-base text-base-content/60 sm:text-lg">
                 {{ $t("blog.subtitle") }}
             </p>
@@ -69,7 +69,7 @@ const postsByYear = computed(() => {
                         class="transition-opacity duration-300 group-hover:opacity-90"
                     />
                 </div>
-                <p class="mt-6 text-sm text-base-content/50">
+                <p class="mt-6 text-sm text-base-content/60">
                     <span class="font-medium text-primary">{{ $t("blog.latest") }}</span>
                     <span aria-hidden="true"> · </span>
                     <time :datetime="featuredPost.date">{{ featuredDate }}</time>
@@ -96,7 +96,7 @@ const postsByYear = computed(() => {
             >
                 <h2
                     :id="`year-${group.year}`"
-                    class="pt-6 font-body text-sm font-medium tabular-nums text-base-content/40 sm:pt-8"
+                    class="pt-6 font-body text-sm font-medium tabular-nums text-base-content/60 sm:pt-8"
                 >
                     {{ group.year }}
                 </h2>

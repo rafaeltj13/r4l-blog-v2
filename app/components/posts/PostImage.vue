@@ -12,8 +12,11 @@ const props = withDefaults(defineProps<Props>(), {
     class: "",
 });
 
+const img = useImage();
+
 const isHero = computed(() => props.variant === "hero");
 const isPortrait = computed(() => props.post.aspectRatio === "9:16");
+const src = computed(() => `images/${props.post.image}.jpg`);
 
 const fitClass = computed(() => {
     return isPortrait.value
@@ -24,28 +27,43 @@ const fitClass = computed(() => {
 const sizes = computed(() => {
     switch (props.variant) {
         case "thumbnail":
-            return "100vw md:200px";
+            return "200px";
         case "card":
-            return "100vw md:50vw";
+            return "xs:100vw md:50vw";
         case "hero":
-            return "100vw lg:800px";
+            return "xs:100vw sm:100vw md:800px";
         default:
-            return "100vw";
+            return "xs:100vw";
     }
 });
+
+const heroPlaceholder = computed(() =>
+    isHero.value
+        ? {
+              backgroundImage: `url("${img(src.value, { width: 64, quality: 40, blur: 2 })}")`,
+              backgroundSize: isPortrait.value ? "contain" : "cover",
+              backgroundPosition: "center",
+              backgroundRepeat: "no-repeat",
+          }
+        : undefined,
+);
 
 const loading = computed(() => (isHero.value ? "eager" : "lazy"));
 </script>
 
 <template>
     <NuxtImg
-        :src="`images/${props.post.image}.jpg`"
+        :src="src"
         :alt="props.post.title"
         :class="['w-full h-full', fitClass, props.class]"
+        :style="heroPlaceholder"
         :sizes="sizes"
+        :width="isHero ? 1600 : undefined"
+        :height="isHero ? 900 : undefined"
+        :fit="isHero ? (isPortrait ? 'inside' : 'outside') : undefined"
         :placeholder="!isHero"
-        :preload="isHero"
         :loading="loading"
+        :fetchpriority="isHero ? 'high' : undefined"
         decoding="async"
     />
 </template>

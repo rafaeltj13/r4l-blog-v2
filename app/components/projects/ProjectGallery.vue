@@ -87,7 +87,7 @@ const activeScreenshot = computed(() => props.screenshots[activeIndex.value]!);
                     v-for="(screenshot, index) in screenshots"
                     :key="screenshot.src"
                     type="button"
-                    class="grid size-8 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
+                    class="relative grid size-8 place-items-center rounded-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[''] focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
                     :aria-label="$t('projects.showScreenshot', { name, view: $t(`projects.views.${screenshot.view}`) })"
                     :aria-pressed="activeIndex === index"
                     @click="activeIndex = index"

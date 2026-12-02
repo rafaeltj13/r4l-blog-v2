@@ -284,7 +284,7 @@ export const personalProjects: PersonalProject[] = [
   },
   {
     id: "r4l-blog-v2",
-    name: "R4L Blog v2",
+    name: "r4l.blog",
     tagline: "AI-powered personal blog platform",
     description:
       "Nuxt blog with an AI digital twin answering questions about my work, plus tailored-CV generation from job descriptions.",

@@ -11,6 +11,8 @@ import { useTailoredCv } from "~/composables/useTailoredCv";
 const { dialogRef, open, close } = useDialog();
 const { t } = useI18n();
 const contentLocale = useContentLocale();
+const titleId = useId();
+const jobDescriptionId = useId();
 
 const {
     jobDescription,
@@ -18,8 +20,11 @@ const {
     optimizeError,
     tailoredSelection,
     generateTailoredSelection,
+    cancelTailored,
     resetTailored,
 } = useTailoredCv();
+
+let dialogSession = 0;
 
 type DownloadId = Exclude<CvPresetId, "all"> | "tailored";
 const exporting = ref<DownloadId | null>(null);
@@ -59,19 +64,43 @@ const downloadPreset = async (id: Exclude<CvPresetId, "all">) => {
 
 /** Generate once, then keep the result so "Download again" is free. */
 const downloadTailored = async () => {
+    const session = dialogSession;
+    const description = jobDescription.value.trim();
     const selection =
         tailoredSelection.value ?? (await generateTailoredSelection());
-    if (selection) await download("tailored", selection);
+    const stillOpen =
+        session === dialogSession &&
+        dialogRef.value?.open === true &&
+        jobDescription.value.trim() === description;
+    if (selection && stillOpen) await download("tailored", selection);
+};
+
+const onDismiss = () => {
+    dialogSession++;
+    cancelTailored();
 };
 
 // Native close covers the X button, Esc, and close(): drop the result then.
 const onDialogClose = () => {
+    dialogSession++;
     resetTailored();
     exportError.value = null;
 };
 </script>
 
 <template>
+    <div class="-mt-6 mb-4 flex justify-end lg:hidden print:hidden">
+        <button
+            type="button"
+            :data-tip="$t('resume.downloadCv')"
+            :aria-label="$t('resume.downloadCv')"
+            aria-haspopup="dialog"
+            class="btn btn-circle btn-lg bg-primary hover:bg-primary/90 text-primary-content border-none shadow-xl tooltip tooltip-left"
+            @click="open()"
+        >
+            <Icon name="uil:download-alt" :size="24" aria-hidden="true" />
+        </button>
+    </div>
     <ClientOnly>
         <Teleport to="body">
             <Transition
@@ -83,17 +112,26 @@ const onDialogClose = () => {
                 leave-from-class="opacity-100 translate-y-0"
                 leave-to-class="opacity-0 translate-y-4"
             >
-                <div class="fixed bottom-8 right-8 print:hidden z-100">
+                <div class="fixed bottom-8 right-8 z-100 hidden lg:block print:hidden">
                     <button
+                        type="button"
                         :data-tip="$t('resume.downloadCv')"
-                        class="btn btn-circle btn-lg bg-primary hover:bg-primary/90 text-white border-none shadow-xl tooltip tooltip-left"
+                        :aria-label="$t('resume.downloadCv')"
+                        aria-haspopup="dialog"
+                        class="btn btn-circle btn-lg bg-primary hover:bg-primary/90 text-primary-content border-none shadow-xl tooltip tooltip-left"
                         @click="open()"
                     >
-                        <Icon name="uil:download-alt" :size="24" />
+                        <Icon name="uil:download-alt" :size="24" aria-hidden="true" />
                     </button>
                 </div>
             </Transition>
-            <dialog ref="dialogRef" class="modal" @close="onDialogClose">
+            <dialog
+                ref="dialogRef"
+                class="modal"
+                :aria-labelledby="titleId"
+                @cancel="onDismiss"
+                @close="onDialogClose"
+            >
                 <div class="modal-box max-w-md">
                     <div class="flex items-start justify-between gap-3 mb-4">
                         <div class="flex items-center gap-2 min-w-0">
@@ -101,11 +139,11 @@ const onDialogClose = () => {
                                 name="uil:download-alt"
                                 class="text-2xl text-primary shrink-0"
                             />
-                            <h3 class="font-bold text-lg truncate">
+                            <h3 :id="titleId" class="font-bold text-lg truncate">
                                 {{ $t("resume.downloadCv") }}
                             </h3>
                         </div>
-                        <form method="dialog">
+                        <form method="dialog" @submit="onDismiss">
                             <button
                                 class="btn btn-ghost btn-sm btn-circle"
                                 :aria-label="$t('common.close')"
@@ -141,14 +179,18 @@ const onDialogClose = () => {
                         </button>
                     </div>
 
-                    <div class="divider text-xs text-slate-400">{{ $t("resume.or") }}</div>
+                    <div class="divider text-xs text-base-content/60">{{ $t("resume.or") }}</div>
 
                     <div class="w-full space-y-3">
-                        <div class="text-sm font-medium text-slate-700">
+                        <div class="text-sm font-medium text-base-content/80">
                             {{ $t("resume.tailoredTitle") }}
                         </div>
 
+                        <label :for="jobDescriptionId" class="sr-only">
+                            {{ $t("resume.jobDescriptionLabel") }}
+                        </label>
                         <textarea
+                            :id="jobDescriptionId"
                             v-model="jobDescription"
                             class="textarea textarea-bordered w-full text-sm"
                             rows="4"
@@ -159,13 +201,13 @@ const onDialogClose = () => {
                             v-if="tailoredSelection"
                             class="rounded-box border border-base-300 p-3 space-y-1"
                         >
-                            <div class="text-xs text-slate-500">
+                            <div class="text-xs text-base-content/60">
                                 {{ $t("resume.tailoredAs") }}
                             </div>
                             <div class="text-sm font-semibold">
                                 {{ tailoredSelection.position }}
                             </div>
-                            <p class="text-xs text-slate-600 line-clamp-3">
+                            <p class="text-xs text-base-content/70 line-clamp-3">
                                 {{ tailoredSelection.summary }}
                             </p>
                         </div>
@@ -181,7 +223,7 @@ const onDialogClose = () => {
                             ></span>
                             <Icon
                                 v-else
-                                :name="tailoredSelection ? 'uil:download-alt' : 'uil:magic'"
+                                :name="tailoredSelection ? 'uil:download-alt' : 'uil:robot'"
                                 class="mr-1"
                             />
                             {{

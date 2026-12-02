@@ -14,7 +14,7 @@ import ProjectItem from '~/components/projects/ProjectItem.vue'
 <template>
   <div class="py-12 max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
     <div v-motion-slide-left suppressHydrationWarning class="mb-12">
-      <h1 class="text-4xl font-bold text-base-content mb-4">{{ $t('projects.title') }}</h1>
+      <h1 class="font-accent text-4xl font-normal text-base-content mb-4">{{ $t('projects.title') }}</h1>
       <p class="text-base-content/60 max-w-2xl">
         {{ $t('projects.subtitle') }}
       </p>

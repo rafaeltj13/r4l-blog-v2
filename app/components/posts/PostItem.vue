@@ -38,7 +38,7 @@ const readingTime = computed(() => {
             <p :lang="post.locale" class="mt-2 line-clamp-2 text-[0.95rem] leading-relaxed text-base-content/60">
                 {{ post.content }}
             </p>
-            <p class="mt-3 text-sm text-base-content/40">
+            <p class="mt-3 text-sm text-base-content/60">
                 <time :datetime="post.date">{{ formattedDate }}</time>
                 <span aria-hidden="true"> · </span>
                 {{ $t("blog.minRead", { count: readingTime }) }}

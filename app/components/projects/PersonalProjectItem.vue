@@ -36,7 +36,7 @@ const screenshots = computed(() => props.project.screenshots ?? (
                     class="size-8 shrink-0 rounded-lg object-contain"
                 >
                 <h3
-                    class="text-xl font-semibold text-base-content group-hover/item:text-primary transition-colors"
+                    class="text-xl font-bold text-base-content group-hover/item:text-primary transition-colors"
                 >
                     {{ project.name }}
                 </h3>

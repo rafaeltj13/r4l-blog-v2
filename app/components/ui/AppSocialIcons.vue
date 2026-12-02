@@ -19,14 +19,14 @@ const socialLinks = [
 </script>
 
 <template>
-  <div class="flex items-center justify-center gap-4">
-    <a 
-      v-for="link in socialLinks" 
+  <div class="items-center">
+    <a
+      v-for="link in socialLinks"
       :key="link.name"
       :href="link.url"
       target="_blank"
       rel="noopener noreferrer"
-      class="text-base-content transition-colors hover:text-primary flex items-center justify-center"
+      class="inline-flex size-11 items-center justify-center rounded-field text-base-content transition-colors hover:text-primary"
       :aria-label="link.name"
     >
       <Icon :name="link.icon" :size="20" />
