@@ -53,7 +53,6 @@ export const experiences: Experience[] = [
       "Chakra UI",
       "NestJS",
       "MongoDB",
-      "Gemini",
       "GCP",
     ],
     dateStart: "2025-05-01",
@@ -341,7 +340,7 @@ export const activePersonalProjectById: Map<string, PersonalProject> = new Map(
 /** Every skill the AI may select, grouped by CV display category. */
 export const skillTaxonomy: SkillMap = {
   Languages: ["TypeScript"],
-  AI: ["Google ADK", "AI SDK", "Gemini", "LLM Evals"],
+  AI: ["Google ADK", "AI SDK", "LLM Evals"],
   "Frameworks & Libraries": [
     "React",
     "Vue.js",

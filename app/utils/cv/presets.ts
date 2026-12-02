@@ -39,7 +39,7 @@ export const cvPresets: Record<CvPresetId, CvPreset> = {
     projectIds: ["d2brain"],
     skills: {
       Languages: ["TypeScript"],
-      AI: ["Google ADK", "AI SDK", "Gemini", "LLM Evals"],
+      AI: ["Google ADK", "AI SDK", "LLM Evals"],
       "Frameworks & Libraries": [
         "React",
         "Vue.js",
@@ -69,7 +69,7 @@ export const cvPresets: Record<CvPresetId, CvPreset> = {
     projectIds: ["d2brain"],
     skills: {
       Languages: ["TypeScript"],
-      AI: ["Google ADK", "AI SDK", "Gemini", "LLM Evals"],
+      AI: ["Google ADK", "AI SDK", "LLM Evals"],
       "Frameworks & Libraries": [
         "React",
         "Vue.js",
