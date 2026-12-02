@@ -199,7 +199,8 @@ theme menu staying open after a pick (intended, as before, so themes can be prev
   résumé text at any scroll position at 390, 768, 1024 and 1440px. Wrapped contact rows no longer show stray
   `|` separators.
 - **B5, social icons (C9):** 44×44 targets everywhere. Below 640px they move from the header into the mobile
-  menu sheet. Known trade-off: at 768–823px the desktop nav sits up to 28px left of centre. It is centred
+  menu sheet. The owner disliked the icon row in the sheet, so it is now a single footer line of
+  text links (GitHub · LinkedIn · Instagram) in the nav font, each 44px tall. Known trade-off: at 768–823px the desktop nav sits up to 28px left of centre. It is centred
   from 824px up.
 - **B2, heading fonts (C13):** Bungee Inline (`font-accent`; Bungee Shade was tried first and rejected by the owner) on the name and the five page titles; Chakra
   Petch (`font-title`, 500/600/700) for every other heading, the nav and job and project titles, with

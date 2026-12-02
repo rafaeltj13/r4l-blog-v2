@@ -108,7 +108,7 @@ onMounted(() => {
                         {{ link.label }}
                     </NuxtLink>
                 </nav>
-                <UiAppSocialIcons class="-mt-2 flex px-1 pb-3 sm:hidden" />
+                <UiAppSocialIcons variant="text" class="mx-4 mb-2 sm:hidden" />
                 <button
                     type="button"
                     class="btn btn-ghost btn-sm btn-circle absolute right-3 top-3"
