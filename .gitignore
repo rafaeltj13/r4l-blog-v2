@@ -22,3 +22,6 @@ logs
 .env
 .env.*
 !.env.example
+
+# UI council screenshots
+docs/ui-council/rounds/*/screenshots*/
