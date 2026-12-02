@@ -76,8 +76,8 @@ export const projectsData: Project[] = [
   },
   {
     id: "r4l-nolag",
-    name: "r4l.nolag",
-    description: `r4l.nolag is a one-button desktop app that lowers Dota 2 ping from Brazil to Europe. It sends only Valve's European relay traffic
+    name: "noLag",
+    description: `noLag is a one-button desktop app that lowers Dota 2 ping from Brazil to Europe. It sends only Valve's European relay traffic
     through my own WireGuard servers so it crosses the EllaLink cable from Fortaleza to Lisbon instead of detouring through the US, and keeps the tunnel on only when it beats the direct route.
     It also fixes bufferbloat with CAKE traffic shaping and unlocks with a paid d2brain.space plan.`,
     technologies: ["Rust", "GPUI", "WireGuard", "NetworkManager", "Linux"],
