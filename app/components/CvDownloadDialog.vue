@@ -110,10 +110,10 @@ const onDialogClose = () => {
                         :data-tip="$t('resume.downloadCv')"
                         :aria-label="$t('resume.downloadCv')"
                         aria-haspopup="dialog"
-                        class="btn btn-circle btn-lg bg-primary hover:bg-primary/90 text-primary-content border-none shadow-xl lg:tooltip lg:tooltip-left"
+                        class="btn btn-circle btn-lg inline-flex items-center justify-center bg-primary hover:bg-primary/90 text-primary-content border-none shadow-xl lg:tooltip lg:tooltip-left"
                         @click="open()"
                     >
-                        <Icon name="material-symbols:download" :size="24" aria-hidden="true" />
+                        <Icon name="material-symbols:download" :size="24" class="block shrink-0" aria-hidden="true" />
                     </button>
                 </div>
             </Transition>
@@ -125,22 +125,24 @@ const onDialogClose = () => {
                 @close="onDialogClose"
             >
                 <div class="modal-box max-w-md">
-                    <div class="flex items-start justify-between gap-3 mb-4">
+                    <div class="flex items-center justify-between gap-3 mb-4">
                         <div class="flex items-center gap-2 min-w-0">
                             <Icon
                                 name="material-symbols:download"
-                                class="text-2xl text-primary shrink-0"
+                                :size="24"
+                                class="block shrink-0 text-primary"
+                                aria-hidden="true"
                             />
-                            <h3 :id="titleId" class="font-bold text-lg truncate">
+                            <h3 :id="titleId" class="font-bold text-lg leading-none truncate">
                                 {{ $t("resume.downloadCv") }}
                             </h3>
                         </div>
-                        <form method="dialog" @submit="onDismiss">
+                        <form method="dialog" class="shrink-0" @submit="onDismiss">
                             <button
-                                class="btn btn-ghost btn-sm btn-circle"
+                                class="btn btn-ghost btn-sm btn-circle inline-flex items-center justify-center"
                                 :aria-label="$t('common.close')"
                             >
-                                <Icon name="material-symbols:close" class="text-2xl" />
+                                <Icon name="material-symbols:close" :size="24" class="block shrink-0" aria-hidden="true" />
                             </button>
                         </form>
                     </div>
@@ -216,7 +218,9 @@ const onDialogClose = () => {
                             <Icon
                                 v-else
                                 :name="tailoredSelection ? 'material-symbols:download' : 'material-symbols:smart-toy'"
-                                class="mr-1"
+                                :size="20"
+                                class="mr-1 block shrink-0"
+                                aria-hidden="true"
                             />
                             {{
                                 isGenerating
