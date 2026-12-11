@@ -1,6 +1,5 @@
 import {
   contactInfo,
-  deprecatedOnlyTechnologies,
   education,
   experienceById,
   experiences,
@@ -64,8 +63,8 @@ export function formatPeriod(
 /**
  * Resolve a `CvSelection` (preset or AI payload) into the exact `CvDocument`
  * the PDF renders. Unknown ids are dropped; order is preserved.
- * Deprecated experiences (and their exclusive skills) never reach the
- * document, even if a stale preset or AI payload references them.
+ * Deprecated experiences never reach the document, even if a stale preset or
+ * AI payload references them. Their skills are kept on purpose (ATS keywords).
  */
 export function buildCvDocument(
   selection: CvSelection,
@@ -79,10 +78,6 @@ export function buildCvDocument(
   } = {},
 ): CvDocument {
   const data = opts.data ?? englishDataSource;
-  const excludedSkills = opts.includeDeprecated
-    ? new Set<string>()
-    : deprecatedOnlyTechnologies();
-
   const resolvedExperiences: Experience[] = selection.experienceIds
     .map((id) => data.experienceById.get(id))
     .filter(
@@ -111,10 +106,7 @@ export function buildCvDocument(
     summary: selection.summary,
     experiences: resolvedExperiences,
     projects: resolvedProjects,
-    skills: renameSkillCategories(
-      filterDeprecatedSkills(selection.skills, excludedSkills),
-      opts.skillCategories,
-    ),
+    skills: renameSkillCategories(selection.skills, opts.skillCategories),
     bullets,
     contact: data.contact,
     education: data.education,
@@ -131,19 +123,6 @@ export function renameSkillCategories(
   const result: CvSelection["skills"] = {};
   for (const [category, list] of Object.entries(skills)) {
     result[renames[category] ?? category] = list;
-  }
-  return result;
-}
-/** Strip deprecated-only technologies from a skill map (keeps categories). */
-function filterDeprecatedSkills(
-  skills: CvSelection["skills"],
-  excluded: Set<string>,
-): CvSelection["skills"] {
-  if (excluded.size === 0) return skills;
-  const result: CvSelection["skills"] = {};
-  for (const [category, list] of Object.entries(skills)) {
-    const kept = list.filter((s) => !excluded.has(s));
-    if (kept.length > 0) result[category] = kept;
   }
   return result;
 }

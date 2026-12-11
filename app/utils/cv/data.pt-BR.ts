@@ -26,7 +26,7 @@ export const ptBRExperienceOverrides: Record<
   "trio-flyreel-2025": {
     title: "Engenheiro de Software Sênior",
     location: "Boston, EUA | Remoto",
-    description: `Construí o Detection Lab, uma ferramenta segura e multiusuário onde pessoas não engenheiras escrevem e versionam prompts de detecção para o modelo de visão e linguagem Gemini, rotulam datasets de imagens, fazem QA e avaliam detecções. Ele substituiu um protótipo de usuário único e passou na revisão de segurança.
+    description: `Construí o Detection Lab, uma ferramenta segura e multiusuário onde pessoas não engenheiras rotulam datasets de imagens, fazem QA e avaliam detecções. Ele substituiu um protótipo de usuário único e passou na revisão de segurança.
 
     Construí a maior parte do frontend do Organization-Level Detection Management, substituindo uma allow list mantida pela engenharia por configurações de detecção self-service por seguradora: busca, ativação/desativação em massa, salvamento em lote, histórico de versões e acesso somente leitura.
 
@@ -172,6 +172,7 @@ export const ptBRSkillCategories: Record<string, string> = {
   AI: "IA",
   "Frameworks & Libraries": "Frameworks & Bibliotecas",
   Testing: "Testes",
+  Tools: "Ferramentas",
   "Data & Cloud": "Dados & Nuvem",
 };
 

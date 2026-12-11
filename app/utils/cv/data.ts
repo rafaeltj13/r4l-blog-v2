@@ -50,6 +50,7 @@ export const experiences: Experience[] = [
     technologies: [
       "React",
       "TypeScript",
+      "Vite",
       "Chakra UI",
       "NestJS",
       "MongoDB",
@@ -57,7 +58,7 @@ export const experiences: Experience[] = [
     ],
     dateStart: "2025-05-01",
     dateEnd: null,
-    description: `Built Detection Lab, a secure multi-user tool where non-engineers write and version Gemini vision-language-model detection prompts, label image datasets, run QA and evaluate detections. It replaced a single-user prototype and passed security review.
+    description: `Built Detection Lab, a secure multi-user tool where non-engineers label image datasets, run QA and evaluate detections. It replaced a single-user prototype and passed security review.
 
     Built most of the frontend for Organization-Level Detection Management, replacing an engineering-maintained allow list with self-serve, per-carrier detection settings: search, bulk enable/disable, batch saves, version history and read-only access.
 
@@ -89,6 +90,7 @@ export const experiences: Experience[] = [
       "Node.js",
       "GraphQL",
       "TypeScript",
+      "Vite",
       "PostgreSQL",
       "Apollo GraphQL",
     ],
@@ -128,7 +130,7 @@ export const experiences: Experience[] = [
     technologies: [
       "Vue.js",
       "Pinia",
-      "React.js",
+      "React",
       "Next.js",
       "Playwright",
       "Vitest",
@@ -192,7 +194,7 @@ export const experiences: Experience[] = [
     companyName: "Lella.co",
     location: "Poland | Remote",
     technologies: [
-      "React.js",
+      "React",
       "Stripe (Software)",
       "Express",
       "Node.js",
@@ -210,7 +212,7 @@ export const experiences: Experience[] = [
     title: "Junior System Analyst",
     companyName: "Software Practices Laboratory",
     location: "Brazil",
-    technologies: ["React.js", "Node.js", "Sequelize", "SQL Server"],
+    technologies: ["React", "Node.js", "Sequelize", "SQL Server"],
     dateStart: "2020-01-01",
     dateEnd: "2020-02-01",
     description:
@@ -222,7 +224,7 @@ export const experiences: Experience[] = [
     title: "Web Developer",
     companyName: "Software Practices Laboratory",
     location: "Brazil",
-    technologies: ["React.js", "Node.js", "Sequelize", "SQL Server"],
+    technologies: ["React", "Node.js", "Sequelize", "SQL Server"],
     dateStart: "2019-01-01",
     dateEnd: "2019-12-01",
     description:
@@ -278,6 +280,7 @@ export const personalProjects: PersonalProject[] = [
       "Drizzle",
       "oRPC",
       "AI SDK",
+      "LLM Evals",
       "Stripe",
     ],
     url: "https://d2brain.space",
@@ -337,9 +340,14 @@ export const activePersonalProjectById: Map<string, PersonalProject> = new Map(
   activePersonalProjects.map((p) => [p.id, p]),
 );
 
-/** Every skill the AI may select, grouped by CV display category. */
+/**
+ * Every skill the AI may select, grouped by CV display category. Kept broad on
+ * purpose: the skills section is the main ATS keyword surface, so it lists
+ * everything used across the whole history (deprecated experiences and
+ * personal projects included), not just current roles.
+ */
 export const skillTaxonomy: SkillMap = {
-  Languages: ["TypeScript"],
+  Languages: ["TypeScript", "JavaScript", "HTML", "CSS", "SQL"],
   AI: ["Google ADK", "AI SDK", "LLM Evals"],
   "Frameworks & Libraries": [
     "React",
@@ -347,24 +355,48 @@ export const skillTaxonomy: SkillMap = {
     "Next.js",
     "Nuxt.js",
     "React Native",
+    "Electron",
     "Node.js",
     "Express",
     "NestJS",
+    "Hono",
+    "FastAPI",
     "Pinia",
-    "Storybook",
+    "Tailwind CSS",
     "Chakra UI",
-    "Apollo GraphQL",
+    "Storybook",
     "GraphQL",
+    "Apollo GraphQL",
+    "oRPC",
+    "Vite",
+    "Angular.js",
+    "ASP.NET",
   ],
-  Testing: ["Jest", "Vitest", "Playwright"],
+  Testing: ["Jest", "Vitest", "Playwright", "Maestro"],
+  Tools: [
+    "Claude Code",
+    "Codex",
+    "T3 Code",
+    "GitHub Copilot",
+    "Git",
+    "Docker",
+    "CI/CD",
+  ],
   "Data & Cloud": [
+    "PostgreSQL",
     "MySQL",
     "MongoDB",
-    "PostgreSQL",
     "SQL Server",
+    "Prisma",
+    "Drizzle",
+    "Sequelize",
+    "Supabase",
+    "Firebase",
+    "Google BigQuery",
     "GCP",
     "AWS",
-    "Sequelize",
+    "Cloudflare Workers",
+    "Kubernetes",
     "Stripe (Software)",
   ],
 };
@@ -383,31 +415,4 @@ export const activeExperienceById: Map<string, Experience> = new Map(
   activeExperiences.map((e) => [e.id, e]),
 );
 
-/**
- * Technologies that appear ONLY in deprecated experiences. These are dropped
- * from the skills offered to the AI and from downloaded documents, while
- * every other taxonomy skill is kept as-is.
- */
-export function deprecatedOnlyTechnologies(): Set<string> {
-  const activeTechs = new Set(activeExperiences.flatMap((e) => e.technologies));
-  const deprecatedTechs = new Set(
-    experiences.filter((e) => e.deprecated).flatMap((e) => e.technologies),
-  );
-  return new Set([...deprecatedTechs].filter((t) => !activeTechs.has(t)));
-}
 
-/** Skill taxonomy minus deprecated-only technologies (what the AI may pick). */
-export function activeSkillTaxonomy(): SkillMap {
-  const excluded = deprecatedOnlyTechnologies();
-  const result: SkillMap = {};
-  for (const [category, skills] of Object.entries(skillTaxonomy)) {
-    const kept = skills.filter((s) => !excluded.has(s));
-    if (kept.length > 0) result[category] = kept;
-  }
-  return result;
-}
-
-/** Flat allow-list for downloaded CVs (excludes deprecated-only tech). */
-export function activeAllowedSkills(): Set<string> {
-  return new Set(Object.values(activeSkillTaxonomy()).flat());
-}

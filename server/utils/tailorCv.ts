@@ -10,7 +10,7 @@
 import { generateObject, type LanguageModel } from "ai";
 import { z } from "zod";
 
-import { YEARS_OF_EXPERIENCE, activeSkillTaxonomy } from "~/utils/cv/data";
+import { YEARS_OF_EXPERIENCE, skillTaxonomy } from "~/utils/cv/data";
 import { localizedCvContent } from "~/utils/cv/localize";
 import type {
   CvDataSource,
@@ -32,8 +32,8 @@ const CV_CONSTRAINTS = {
   maxExperiences: 5,
   defaultExperiences: 5,
   maxProjects: 2,
-  minSkillsTotal: 8,
-  maxSkillsTotal: 12,
+  minSkillsTotal: 25,
+  maxSkillsTotal: 40,
   maxPositionChars: 80,
   maxSummaryChars: 400,
   maxBulletsPerExperience: 4,
@@ -122,7 +122,7 @@ function downloadableContent(locale: CvLocale): DownloadableContent {
     projectIds: new Set(projects.map((p) => p.id)),
     // Skill and category names stay English; `buildCvDocument` renames
     // categories for display.
-    skills: activeSkillTaxonomy(),
+    skills: skillTaxonomy,
   };
 }
 
@@ -148,7 +148,7 @@ Rules:
 - The candidate has ${YEARS_OF_EXPERIENCE} years of professional experience. If the summary mentions years of experience, use exactly that figure.
 - Rewrite ONLY the professional summary (2-3 sentences, max ${C.maxSummaryChars} chars) and the position/title (max ${C.maxPositionChars} chars) to match the job description.
 - You may ALSO rephrase individual experience bullets to emphasize what is relevant to the job (up to ${C.maxBulletsPerExperience} bullets per experience — as many as the original description supports, without padding — each ${C.minBulletChars}-${C.maxBulletChars} chars). Keep the original level of detail: do NOT compress bullets into short one-liners; the CV must fill the page. Never invent employers, dates, technologies, or metrics — only rephrase what is already there. Omit bulletOverrides for an experience to keep its original text.
-- Select skills that are both in the provided list and relevant to the job description. Aim for ${C.minSkillsTotal}-${C.maxSkillsTotal} skills total to fill the page well.
+- Select skills only from the provided list. The skills section is the main ATS keyword surface, so be generous: include every skill the job description mentions or implies, then add related skills from the same ecosystem (e.g. frontend role -> all frontend frameworks, build tools, testing and AI tools). Aim for ${C.minSkillsTotal}-${C.maxSkillsTotal} skills total. Always include the Tools category.
 - Respect the existing category names. Only include categories that have selected skills.
 ${LANGUAGE_RULES[locale]}`;
 }
@@ -247,6 +247,17 @@ function clampToContract(
       if (category && !seen.has(tech)) {
         seen.add(tech);
         picked.push([category, tech]);
+      }
+    }
+  }
+
+  // Still short: top up from the full taxonomy (more ATS keywords).
+  for (const [category, list] of Object.entries(content.skills)) {
+    for (const skill of list) {
+      if (picked.length >= C.minSkillsTotal) break;
+      if (!seen.has(skill)) {
+        seen.add(skill);
+        picked.push([category, skill]);
       }
     }
   }
