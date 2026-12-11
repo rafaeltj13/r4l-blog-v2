@@ -54,16 +54,10 @@ onMounted(() => {
                 <NuxtLink to="/" class="group flex items-center space-x-2" :aria-label="$t('header.homeLink')">
                     <img src="/images/logo.svg" alt="" width="57" height="40" class="h-10 w-auto transition-transform duration-300 group-hover:scale-110" />
                     <span
-                        class="font-brand hidden sm:flex items-center transition-colors duration-300"
+                        class="font-brand hidden sm:flex items-center text-primary transition-colors duration-300 group-hover:text-base-content"
                     >
-                        <span
-                            class="text-base-content transition-colors duration-300 group-hover:text-primary"
-                            >.</span
-                        >
-                        <span
-                            class="text-primary transition-colors duration-300 group-hover:text-base-content"
-                            >blog</span
-                        >
+                        <span>.</span>
+                        <span>blog</span>
                     </span>
                 </NuxtLink>
             </div>
