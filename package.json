@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "@ai-sdk/deepseek": "^2.0.47",
+    "@iconify-json/material-symbols": "^1.2.102",
+    "@iconify-json/simple-icons": "^1.2.106",
     "@nuxt/eslint": "1.12.1",
     "@nuxt/fonts": "0.12.1",
     "@nuxt/icon": "2.1.1",
@@ -33,7 +35,6 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
-    "@iconify-json/uil": "^1.2.3",
     "cross-env": "^10.1.0",
     "daisyui": "^5.5.14"
   }

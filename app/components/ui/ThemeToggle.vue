@@ -82,7 +82,7 @@ const applyTheme = (theme: string) => {
         :aria-controls="menuId"
         @click="toggle"
       >
-        <Icon name="uil:palette" :size="20" />
+        <Icon name="material-symbols:palette" :size="20" />
       </button>
       <ul
         :id="menuId"

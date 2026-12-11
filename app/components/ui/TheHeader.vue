@@ -48,7 +48,7 @@ onMounted(() => {
                     :aria-label="$t('header.openMenu')"
                     @click="open"
                 >
-                    <Icon name="uil:bars" :size="20" />
+                    <Icon name="material-symbols:menu" :size="20" />
                 </button>
 
                 <NuxtLink to="/" class="group flex items-center space-x-2" :aria-label="$t('header.homeLink')">
@@ -115,7 +115,7 @@ onMounted(() => {
                     :aria-label="$t('common.close')"
                     @click="close"
                 >
-                    <Icon name="uil:x" :size="20" />
+                    <Icon name="material-symbols:close" :size="20" />
                 </button>
             </div>
         <form method="dialog" class="modal-backdrop">

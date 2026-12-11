@@ -47,7 +47,7 @@ const selectLocale = async (code: typeof locale.value) => {
             :aria-controls="menuId"
             @click="toggle"
         >
-            <Icon name="uil:globe" :size="20" />
+            <Icon name="material-symbols:language" :size="20" />
             <span
                 class="absolute bottom-1 right-1 rounded bg-base-200 px-1 text-[9px] font-bold leading-tight"
                 aria-hidden="true"
@@ -73,7 +73,7 @@ const selectLocale = async (code: typeof locale.value) => {
                     <span>{{ option.name }}</span>
                     <Icon
                         v-if="locale === option.code"
-                        name="uil:check"
+                        name="material-symbols:check"
                         :size="16"
                     />
                 </button>

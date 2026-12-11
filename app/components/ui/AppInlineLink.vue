@@ -17,7 +17,7 @@ const isExternal = computed(() => /^https?:\/\//.test(props.href));
         <slot />
         <Icon
             v-if="isExternal"
-            name="uil:external-link-alt"
+            name="material-symbols:open-in-new"
             :size="14"
             class="ms-0.5 align-baseline"
             aria-hidden="true"

@@ -5,17 +5,17 @@ const socialLinks = [
   {
     name: 'GitHub',
     url: 'https://github.com/rafaeltj13',
-    icon: 'uil:github'
+    icon: 'simple-icons:github'
   },
   {
     name: 'LinkedIn',
     url: 'https://www.linkedin.com/in/rafael-de-ara%C3%BAjo-14b5b1117/',
-    icon: 'uil:linkedin'
+    icon: 'simple-icons:linkedin'
   },
   {
     name: 'Instagram',
     url: 'https://instagram.com/rafaeldearaujo_',
-    icon: 'uil:instagram'
+    icon: 'simple-icons:instagram'
   }
 ]
 </script>

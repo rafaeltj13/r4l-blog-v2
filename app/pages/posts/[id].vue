@@ -173,7 +173,7 @@ onMounted(() => {
                 to="/posts"
                 class="inline-flex items-center gap-1.5 text-sm text-base-content/60 transition-colors hover:text-base-content"
             >
-                <Icon name="uil:arrow-left" class="size-4" />
+                <Icon name="material-symbols:arrow-back" class="size-4" />
                 {{ $t("post.allWriting") }}
             </NuxtLink>
 
@@ -229,7 +229,7 @@ onMounted(() => {
                         :aria-label="shareLabel"
                         @click="sharePost"
                     >
-                        <Icon name="uil:share-alt" class="size-4" />
+                        <Icon name="material-symbols:share" class="size-4" />
                         <span aria-live="polite">{{ shareLabel }}</span>
                     </button>
                 </div>

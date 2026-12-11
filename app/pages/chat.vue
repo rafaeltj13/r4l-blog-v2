@@ -221,7 +221,7 @@ const requestReply = async (input: string) => {
                                 class="loading loading-spinner loading-xs"
                                 aria-hidden="true"
                             ></span>
-                            <Icon v-else name="uil:redo" aria-hidden="true" />
+                            <Icon v-else name="material-symbols:redo" aria-hidden="true" />
                             {{ $t("chat.retry") }}
                         </button>
                     </div>

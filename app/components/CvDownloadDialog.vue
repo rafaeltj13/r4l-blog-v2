@@ -89,18 +89,6 @@ const onDialogClose = () => {
 </script>
 
 <template>
-    <div class="-mt-6 mb-4 flex justify-end lg:hidden print:hidden">
-        <button
-            type="button"
-            :data-tip="$t('resume.downloadCv')"
-            :aria-label="$t('resume.downloadCv')"
-            aria-haspopup="dialog"
-            class="btn btn-circle btn-lg bg-primary hover:bg-primary/90 text-primary-content border-none shadow-xl tooltip tooltip-left"
-            @click="open()"
-        >
-            <Icon name="uil:download-alt" :size="24" aria-hidden="true" />
-        </button>
-    </div>
     <ClientOnly>
         <Teleport to="body">
             <Transition
@@ -112,16 +100,20 @@ const onDialogClose = () => {
                 leave-from-class="opacity-100 translate-y-0"
                 leave-to-class="opacity-0 translate-y-4"
             >
-                <div class="fixed bottom-8 right-8 z-100 hidden lg:block print:hidden">
+                <!-- Floating on every size; tooltip is desktop-only because
+                     touch taps leave it stuck open. -->
+                <div
+                    class="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-100 lg:bottom-8 lg:right-8 print:hidden"
+                >
                     <button
                         type="button"
                         :data-tip="$t('resume.downloadCv')"
                         :aria-label="$t('resume.downloadCv')"
                         aria-haspopup="dialog"
-                        class="btn btn-circle btn-lg bg-primary hover:bg-primary/90 text-primary-content border-none shadow-xl tooltip tooltip-left"
+                        class="btn btn-circle btn-lg bg-primary hover:bg-primary/90 text-primary-content border-none shadow-xl lg:tooltip lg:tooltip-left"
                         @click="open()"
                     >
-                        <Icon name="uil:download-alt" :size="24" aria-hidden="true" />
+                        <Icon name="material-symbols:download" :size="24" aria-hidden="true" />
                     </button>
                 </div>
             </Transition>
@@ -136,7 +128,7 @@ const onDialogClose = () => {
                     <div class="flex items-start justify-between gap-3 mb-4">
                         <div class="flex items-center gap-2 min-w-0">
                             <Icon
-                                name="uil:download-alt"
+                                name="material-symbols:download"
                                 class="text-2xl text-primary shrink-0"
                             />
                             <h3 :id="titleId" class="font-bold text-lg truncate">
@@ -148,7 +140,7 @@ const onDialogClose = () => {
                                 class="btn btn-ghost btn-sm btn-circle"
                                 :aria-label="$t('common.close')"
                             >
-                                <Icon name="uil:x" class="text-2xl" />
+                                <Icon name="material-symbols:close" class="text-2xl" />
                             </button>
                         </form>
                     </div>
@@ -223,7 +215,7 @@ const onDialogClose = () => {
                             ></span>
                             <Icon
                                 v-else
-                                :name="tailoredSelection ? 'uil:download-alt' : 'uil:robot'"
+                                :name="tailoredSelection ? 'material-symbols:download' : 'material-symbols:smart-toy'"
                                 class="mr-1"
                             />
                             {{

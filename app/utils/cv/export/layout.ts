@@ -231,8 +231,8 @@ export function cvPdfDefinition(
           },
         ],
       },
+      // Education details stay on the page only; the PDF shows institution and degree.
       { text: education.degree, color: MUTED },
-      bullets(education.details),
     ],
   };
 }

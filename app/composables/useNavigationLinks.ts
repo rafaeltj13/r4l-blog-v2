@@ -11,9 +11,9 @@ export interface NavigationLink {
 export function useNavigationLinks(): ComputedRef<NavigationLink[]> {
     const { t } = useI18n();
     return computed(() => [
-        { label: t("nav.posts"), to: "/posts", icon: "uil:newspaper" },
-        { label: t("nav.experience"), to: "/experience", icon: "uil:briefcase" },
-        { label: t("nav.projects"), to: "/projects", icon: "uil:folder" },
-        { label: t("nav.chat"), to: "/chat", icon: "uil:comment-dots" },
+        { label: t("nav.posts"), to: "/posts", icon: "material-symbols:newspaper" },
+        { label: t("nav.experience"), to: "/experience", icon: "material-symbols:work" },
+        { label: t("nav.projects"), to: "/projects", icon: "material-symbols:folder" },
+        { label: t("nav.chat"), to: "/chat", icon: "material-symbols:chat" },
     ]);
 }
