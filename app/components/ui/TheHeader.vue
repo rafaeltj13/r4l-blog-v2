@@ -52,7 +52,16 @@ onMounted(() => {
                 </button>
 
                 <NuxtLink to="/" class="group flex items-center space-x-2" :aria-label="$t('header.homeLink')">
-                    <img src="/images/logo.svg" alt="" width="57" height="40" class="h-10 w-auto transition-transform duration-300 group-hover:scale-110" />
+                    <NuxtImg
+                        src="/images/logo.png"
+                        alt=""
+                        width="57"
+                        height="40"
+                        densities="x1 x2"
+                        format="webp"
+                        quality="95"
+                        class="h-10 w-auto transition-transform duration-300 group-hover:scale-110"
+                    />
                     <span
                         class="font-brand hidden sm:flex items-center text-primary transition-colors duration-300 group-hover:text-base-content"
                     >
