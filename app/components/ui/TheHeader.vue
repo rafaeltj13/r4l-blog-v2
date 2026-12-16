@@ -62,12 +62,6 @@ onMounted(() => {
                         quality="95"
                         class="h-10 w-auto transition-transform duration-300 group-hover:scale-110"
                     />
-                    <span
-                        class="font-brand hidden sm:flex items-center text-primary transition-colors duration-300 group-hover:text-base-content"
-                    >
-                        <span>.</span>
-                        <span>blog</span>
-                    </span>
                 </NuxtLink>
             </div>
 
