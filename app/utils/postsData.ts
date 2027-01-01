@@ -169,10 +169,10 @@ export const posts: Post[] = [
       <article>
         <p>
             D2Brain is out and you can access it at
-            <a href="https://d2b.vercel.app">this link</a>,
+            <a href="https://d2brain.space">this link</a>,
             your support will be very appreciated. I'm still on early stages of the platform but I've already have a lot of ideas to implement.
           </p>
-        <p><a href="https://d2b.vercel.app">Visit D2Brain &rarr;</a></p>
+        <p><a href="https://d2brain.space">Visit D2Brain &rarr;</a></p>
 
         <h2>Side Projects &amp; Motivation</h2>
         <p>
@@ -343,7 +343,7 @@ export const posts: Post[] = [
 
       <h2>Why the functionality needs to be in a very good state</h2>
       <p>
-        <a href="https://d2b.vercel.app" target="_blank" rel="noreferrer">D2Brain</a> is a platform for Dota 2 players, and Dota is kind of an old game. We already have a bunch of sources of data to consume when getting ready for a match,
+        <a href="https://d2brain.space" target="_blank" rel="noreferrer">D2Brain</a> is a platform for Dota 2 players, and Dota is kind of an old game. We already have a bunch of sources of data to consume when getting ready for a match,
         and what I'm building is not aiming to be the same, but giving a solid foundation to an idea about the game is crucial. Dota is a strategy game and minor decisions
         matter a lot: small adaptations, specific timings, being in the right place at the right time can basically win you the game. The chat itself doesn't solve this problem,
         but at least it gives a road to what the user should do and buy, and if this is not like 95% aligned with the current state of the game, it's not useful and

@@ -163,10 +163,10 @@ export const ptBRPostTranslations: Record<string, PostTranslation> = {
       <article>
         <p>
             O D2Brain está no ar e você pode acessá-lo
-            <a href="https://d2b.vercel.app">neste link</a>,
+            <a href="https://d2brain.space">neste link</a>,
             seu apoio vai ser muito bem-vindo. A plataforma ainda está no começo, mas já tenho muitas ideias para implementar.
           </p>
-        <p><a href="https://d2b.vercel.app">Visitar o D2Brain &rarr;</a></p>
+        <p><a href="https://d2brain.space">Visitar o D2Brain &rarr;</a></p>
 
         <h2>Side projects &amp; motivação</h2>
         <p>
@@ -332,7 +332,7 @@ export const ptBRPostTranslations: Record<string, PostTranslation> = {
 
       <h2>Por que a funcionalidade precisa estar muito boa</h2>
       <p>
-        O <a href="https://d2b.vercel.app" target="_blank" rel="noreferrer">D2Brain</a> é uma plataforma para jogadores de Dota 2, e Dota é um jogo meio antigo. Já existem várias fontes de dados para consultar na hora de se preparar para uma partida,
+        O <a href="https://d2brain.space" target="_blank" rel="noreferrer">D2Brain</a> é uma plataforma para jogadores de Dota 2, e Dota é um jogo meio antigo. Já existem várias fontes de dados para consultar na hora de se preparar para uma partida,
         e o que estou construindo não pretende ser igual, mas dar uma base sólida para uma ideia sobre o jogo é crucial. Dota é um jogo de estratégia e pequenas decisões
         importam muito: pequenas adaptações, timings específicos, estar no lugar certo na hora certa podem basicamente ganhar o jogo para você. O chat em si não resolve esse problema,
         mas pelo menos dá um caminho do que o usuário deve fazer e comprar, e se isso não estiver uns 95% alinhado com o estado atual do jogo, não é útil e
