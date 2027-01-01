@@ -62,6 +62,7 @@
       "signIn": "Sign-in screen",
       "idle": "Ready to connect",
       "connected": "Connected through the tunnel",
+      "routes": "Ping by route, direct and through the tunnel",
       "optimize": "Optimize menu"
     },
     "showScreenshot": "Show {name}: {view}",

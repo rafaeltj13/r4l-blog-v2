@@ -1,7 +1,7 @@
 export interface ProjectScreenshot {
   src: string;
   /** Translation key describing the view, shared across projects. */
-  view: 'landing' | 'mobile' | 'dark' | 'examDate' | 'meta' | 'posts' | 'categorySettings' | 'categories' | 'search' | 'categoryPicker' | 'signIn' | 'idle' | 'connected' | 'optimize';
+  view: 'landing' | 'mobile' | 'dark' | 'examDate' | 'meta' | 'posts' | 'categorySettings' | 'categories' | 'search' | 'categoryPicker' | 'signIn' | 'idle' | 'connected' | 'routes' | 'optimize';
   portrait?: boolean;
   /** Desktop app window: shown whole, centered on the gallery background, without a device frame. */
   window?: boolean;
@@ -85,6 +85,7 @@ export const projectsData: Project[] = [
     image: "/images/projects/r4l-nolag-connected.webp",
     screenshots: [
       { src: "/images/projects/r4l-nolag-connected.webp", view: 'connected', window: true },
+      { src: "/images/projects/r4l-nolag-routes.webp", view: 'routes', window: true },
       { src: "/images/projects/r4l-nolag-idle.webp", view: 'idle', window: true },
       { src: "/images/projects/r4l-nolag-optimize.webp", view: 'optimize', window: true },
       { src: "/images/projects/r4l-nolag-login.webp", view: 'signIn', window: true },

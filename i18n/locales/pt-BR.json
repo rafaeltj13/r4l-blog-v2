@@ -62,6 +62,7 @@
       "signIn": "Tela de login",
       "idle": "Pronto para conectar",
       "connected": "Conectado pelo túnel",
+      "routes": "Ping por rota, direto e pelo túnel",
       "optimize": "Menu de otimização"
     },
     "showScreenshot": "Mostrar {name}: {view}",
